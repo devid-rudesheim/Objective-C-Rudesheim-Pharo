@@ -7,144 +7,166 @@ Class {
 
 { #category : 'tests' }
 TypeObjectiveCRudesheimTest >> testBooleanAcceptsOnlyBoolean [
+	|
+		bridge
+	|
+
+	bridge := Rudesheim ObjectiveC.
+
 	self
 		assert:
 		(
-			(
-				self
-					type:	$B
-			)
-				marshal:	true
+			bridge Type boolean
+				marshallToPrimitive:	true
 		)
 		equals:	1.
 
 	self
 		should:
 		[
-			(
-				self
-					type:	$B
-			)
-				marshal:	1.
+			bridge Type boolean
+				marshallToPrimitive:	1.
 		]
-		raise:	MarshalErrorObjectiveCRudesheim.
+		raise:	bridge MarshalError.
 ]
 
 { #category : 'tests' }
-TypeObjectiveCRudesheimTest >> testDoubleAcceptsIntegerAndFloat [
+TypeObjectiveCRudesheimTest >> testDerivedTypesAreReachedThroughFFI [
+	self
+		assert:	TFDerivedType rudesheim objectiveC
+		equals:	Rudesheim ObjectiveC Type.
+]
+
+{ #category : 'tests' }
+TypeObjectiveCRudesheimTest >> testNumericEncodingsAreBasicTypes [
+	|
+		bridge
+	|
+
+	bridge := Rudesheim ObjectiveC.
+
 	self
 		assert:
 		(
-			(
-				self
-					type:	$d
-			)
-				marshal:	3
+			bridge Type
+				typeForEncoding:	$d
 		)
-		equals:	3.0.
+		equals:	TFBasicType double.
 
 	self
 		assert:
 		(
-			(
-				self
-					type:	$d
-			)
-				marshal:	2.5
+			bridge Type
+				typeForEncoding:	$v
 		)
-		equals:	2.5.
+		equals:	TFBasicType void.
 ]
 
 { #category : 'tests' }
-TypeObjectiveCRudesheimTest >> testDoubleRejectsStringAndNil [
-	self
-		should:
-		[
-			(
-				self
-					type:	$d
-			)
-				marshal:	'abc'.
-		]
-		raise:	MarshalErrorObjectiveCRudesheim.
+TypeObjectiveCRudesheimTest >> testObjectEncodingIsDerivedType [
+	|
+		bridge
+	|
 
-	self
-		should:
-		[
-			(
-				self
-					type:	$d
-			)
-				marshal:	nil.
-		]
-		raise:	MarshalErrorObjectiveCRudesheim.
-]
-
-{ #category : 'tests' }
-TypeObjectiveCRudesheimTest >> testIntegerRejectsFloatAndOutOfRange [
-	self
-		should:
-		[
-			(
-				self
-					type:	$i
-			)
-				marshal:	1.5.
-		]
-		raise:	MarshalErrorObjectiveCRudesheim.
-
-	self
-		should:
-		[
-			(
-				self
-					type:	$C
-			)
-				marshal:	256.
-		]
-		raise:	MarshalErrorObjectiveCRudesheim.
+	bridge := Rudesheim ObjectiveC.
 
 	self
 		assert:
 		(
-			(
-				self
-					type:	$C
-			)
-				marshal:	255
+			bridge Type
+				typeForEncoding:	$@
 		)
-		equals:	255.
-]
+		equals:	bridge Type object.
 
-{ #category : 'tests' }
-TypeObjectiveCRudesheimTest >> testObjectAcceptsNil [
 	self
 		assert:
 		(
-			(
-				self
-					type:	$@
-			)
-				marshal:	nil
+			bridge Type
+				typeForEncoding:	$#
+		)
+		equals:	bridge Type classObject.
+]
+
+{ #category : 'tests' }
+TypeObjectiveCRudesheimTest >> testObjectMarshalsNilAndString [
+	|
+		address
+	|
+
+	self
+		assert:
+		(
+			Rudesheim ObjectiveC Type object
+				marshallToPrimitive:	nil
+		) isNull.
+
+	address :=
+		Rudesheim ObjectiveC Type object
+			marshallToPrimitive:	'text'.
+
+	self
+		deny:	address isNull.
+
+	self
+		should:
+		[
+			Rudesheim ObjectiveC Type object
+				marshallToPrimitive:	1.5.
+		]
+		raise:	Rudesheim ObjectiveC MarshalError.
+]
+
+{ #category : 'tests' }
+TypeObjectiveCRudesheimTest >> testObjectReturningNullRaises [
+	self
+		should:
+		[
+			Rudesheim ObjectiveC Type object
+				marshallFromPrimitive:	ExternalAddress null.
+		]
+		raise:	Rudesheim ObjectiveC NilReturnError.
+]
+
+{ #category : 'tests' }
+TypeObjectiveCRudesheimTest >> testPointerAcceptsNilAndExternalAddress [
+	|
+		bridge
+	|
+
+	bridge := Rudesheim ObjectiveC.
+
+	self
+		assert:
+		(
+			bridge Type pointer
+				marshallToPrimitive:	nil
+		) isNull.
+
+	self
+		assert:
+		(
+			bridge Type pointer
+				marshallToPrimitive:	ExternalAddress null
 		) isNull.
 ]
 
 { #category : 'tests' }
-TypeObjectiveCRudesheimTest >> testObjectRejectsFloat [
+TypeObjectiveCRudesheimTest >> testSelectorMarshalsString [
 	self
-		should:
-		[
-			(
-				self
-					type:	$@
-			)
-				marshal:	1.5.
-		]
-		raise:	MarshalErrorObjectiveCRudesheim.
+		deny:
+		(
+			Rudesheim ObjectiveC Type selector
+				marshallToPrimitive:	#description
+		) isNull.
 ]
 
 { #category : 'tests' }
-TypeObjectiveCRudesheimTest >> type: anEncodingCharacter [
-	^ TypeObjectiveCRudesheim
-		fromEncodingCharacter:	anEncodingCharacter.
+TypeObjectiveCRudesheimTest >> testUnsupportedEncodingRaises [
+	self
+		should:
+		[
+			Rudesheim ObjectiveC Type
+				typeForEncoding:	$?.
+		]
+		raise:	Rudesheim ObjectiveC UnsupportedTypeError.
 ]

@@ -67,7 +67,7 @@ ObjectObjectiveCRudesheim class >> fromAddress: anAddressExternalAddress [
 	anAddressExternalAddress isNull
 		ifTrue:
 		[
-			^ nil.
+			^ Rudesheim ObjectiveC NilReturnError new signal.
 		].
 
 	^
@@ -148,7 +148,7 @@ ObjectObjectiveCRudesheim class >> interfaceOfObject: anObjectAddress [
 		library
 	|
 
-	library := LibraryObjectiveCRudesheim uniqueInstance.
+	library := Rudesheim ObjectiveC Library uniqueInstance.
 
 	^ self
 		interfaceNamed:
@@ -215,7 +215,7 @@ ObjectObjectiveCRudesheim class >> newClassSignatureOf: aSelectorSymbol [
 		library
 	|
 
-	library := LibraryObjectiveCRudesheim uniqueInstance.
+	library := Rudesheim ObjectiveC Library uniqueInstance.
 
 	^ self
 		signatureOf:	aSelectorSymbol
@@ -237,7 +237,7 @@ ObjectObjectiveCRudesheim class >> newInstanceSignatureOf: aSelectorSymbol [
 		library
 	|
 
-	library := LibraryObjectiveCRudesheim uniqueInstance.
+	library := Rudesheim ObjectiveC Library uniqueInstance.
 
 	^ self
 		signatureOf:	aSelectorSymbol
@@ -256,12 +256,14 @@ ObjectObjectiveCRudesheim class >> newInstanceSignatureOf: aSelectorSymbol [
 { #category : 'interfaces' }
 ObjectObjectiveCRudesheim class >> newInterfaceNamed: anObjectiveCClassNameString [
 	|
+		bridge
 		library
 		classAddress
 		interface
 	|
 
-	library := LibraryObjectiveCRudesheim uniqueInstance.
+	bridge := Rudesheim ObjectiveC.
+	library := bridge Library uniqueInstance.
 
 	classAddress :=
 		library
@@ -272,12 +274,28 @@ ObjectObjectiveCRudesheim class >> newInterfaceNamed: anObjectiveCClassNameStrin
 		[
 			^
 			(
-				UnknownClassErrorObjectiveCRudesheim
+				bridge UnknownClassError
 					className:	anObjectiveCClassNameString
 			) signal.
 		].
 
-	interface := ( ( self parentInterfaceOf: ( library superclassOf: classAddress ) ) << ( self interfaceNameFor: anObjectiveCClassNameString ) )    package: 'Rudesheim-Objective-C-Generated';    install.
+	interface :=
+	(
+		(
+			self
+				parentInterfaceOf:
+				(
+					library
+						superclassOf:	classAddress
+				)
+		) <<
+		(
+			self
+				interfaceNameFor:	anObjectiveCClassNameString
+		)
+	)
+		package:	'Rudesheim-Objective-C-Generated';
+		install.
 
 	interface
 		objectiveCClassName:	anObjectiveCClassNameString.
@@ -287,7 +305,7 @@ ObjectObjectiveCRudesheim class >> newInterfaceNamed: anObjectiveCClassNameStrin
 
 { #category : 'accessing' }
 ObjectObjectiveCRudesheim class >> objectiveCClass [
-	^ LibraryObjectiveCRudesheim uniqueInstance
+	^ Rudesheim ObjectiveC Library uniqueInstance
 		lookupClass:	self objectiveCClassName.
 ]
 
@@ -307,16 +325,22 @@ ObjectObjectiveCRudesheim class >> objectiveCClassName: anObjectiveCClassNameStr
 
 { #category : 'interfaces' }
 ObjectObjectiveCRudesheim class >> parentInterfaceOf: aSuperclassAddress [
+	|
+		bridge
+	|
+
+	bridge := Rudesheim ObjectiveC.
+
 	aSuperclassAddress isNull
 		ifTrue:
 		[
-			^ ObjectObjectiveCRudesheim.
+			^ bridge Object.
 		].
 
 	^ self
 		interfaceNamed:
 		(
-			LibraryObjectiveCRudesheim uniqueInstance
+			bridge Library uniqueInstance
 				nameOfClass:	aSuperclassAddress
 		).
 ]
@@ -324,22 +348,28 @@ ObjectObjectiveCRudesheim class >> parentInterfaceOf: aSuperclassAddress [
 { #category : 'signatures' }
 ObjectObjectiveCRudesheim class >> signatureOf: aSelectorSymbol
 method: aMethodAddress [
+	|
+		bridge
+	|
+
+	bridge := Rudesheim ObjectiveC.
+
 	aMethodAddress isNull
 		ifTrue:
 		[
 			^
 			(
-				UnknownSelectorErrorObjectiveCRudesheim
+				bridge UnknownSelectorError
 					selector:	aSelectorSymbol
 					className:	self objectiveCClassName
 			) signal.
 		].
 
-	^ SignatureObjectiveCRudesheim
+	^ bridge Signature
 		selector:	aSelectorSymbol
 		encoding:
 		(
-			LibraryObjectiveCRudesheim uniqueInstance
+			bridge Library uniqueInstance
 				typeEncodingOf:	aMethodAddress
 		).
 ]
@@ -348,7 +378,7 @@ method: aMethodAddress [
 ObjectObjectiveCRudesheim class >> stringFrom: aStringString [
 	^
 	(
-		ClassObjectiveCRudesheim
+		Rudesheim ObjectiveC Class
 			named:	'NSString'
 	)
 		stringWithUTF8String:	aStringString asString.
@@ -375,12 +405,6 @@ ObjectObjectiveCRudesheim >> doesNotUnderstand: aMessageMessage [
 
 	^ aMessageMessage
 		sendTo:	self.
-]
-
-{ #category : 'sending' }
-ObjectObjectiveCRudesheim >> marshalForTypeObjectiveC: aTypeTypeObjectiveCRudesheim [
-	^ aTypeTypeObjectiveCRudesheim
-		marshalObject:	self.
 ]
 
 { #category : 'printing' }

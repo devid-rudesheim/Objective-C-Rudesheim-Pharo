@@ -6,20 +6,21 @@ Class {
 	#tag : 'Type'
 }
 
-{ #category : 'instance creation' }
-ClassTypeObjectiveCRudesheim class >> definitions [
+{ #category : 'definitions' }
+ClassTypeObjectiveCRudesheim class >> encodingCharacters [
 	^
 	{
-		{
-			$#.
-			#pointer
-		}
+		$#
 	}.
 ]
 
 { #category : 'unmarshalling' }
-ClassTypeObjectiveCRudesheim >> unmarshal: aRawObject
-receiver: aReceiverObject [
-	^ ClassObjectiveCRudesheim
+ClassTypeObjectiveCRudesheim class >> marshallFromPrimitive: aRawObject [
+	^ Rudesheim ObjectiveC Class
 		fromAddress:	aRawObject.
+]
+
+{ #category : 'accessing' }
+ClassTypeObjectiveCRudesheim class >> typeName [
+	^ 'class'.
 ]

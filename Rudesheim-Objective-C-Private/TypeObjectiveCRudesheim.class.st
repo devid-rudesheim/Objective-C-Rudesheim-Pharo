@@ -1,51 +1,111 @@
+"
+Entry point to the Objective-C type objects. Reached as `Rudesheim ObjectiveC Type` or `TFDerivedType rudesheim objectiveC`. Numeric types and void are plain TFBasicType instances; types that need Objective-C specific marshalling are TFDerivedType subclasses (see DerivedTypeObjectiveCRudesheim).
+"
 Class {
 	#name : 'TypeObjectiveCRudesheim',
 	#superclass : 'Object',
-	#instVars : [
-		'encoding',
-		'basicTypeName'
-	],
 	#category : 'Rudesheim-Objective-C-Private-Type',
 	#package : 'Rudesheim-Objective-C-Private',
 	#tag : 'Type'
 }
 
-{ #category : 'instance creation' }
-TypeObjectiveCRudesheim class >> definesEncodingCharacter: anEncodingCharacter [
-	^ self definitions
-		anySatisfy:
-		[ :each |
-			each first = anEncodingCharacter.
-		].
+{ #category : 'definitions' }
+TypeObjectiveCRudesheim class >> basicTypeDefinitions [
+	^
+	{
+		{
+			$c.
+			#sint8
+		}.
+		{
+			$C.
+			#uint8
+		}.
+		{
+			$s.
+			#sint16
+		}.
+		{
+			$S.
+			#uint16
+		}.
+		{
+			$i.
+			#sint32
+		}.
+		{
+			$I.
+			#uint32
+		}.
+		{
+			$l.
+			#sint32
+		}.
+		{
+			$L.
+			#uint32
+		}.
+		{
+			$q.
+			#sint64
+		}.
+		{
+			$Q.
+			#uint64
+		}.
+		{
+			$d.
+			#double
+		}.
+		{
+			$f.
+			#float
+		}.
+		{
+			$v.
+			#void
+		}
+	}.
 ]
 
-{ #category : 'instance creation' }
-TypeObjectiveCRudesheim class >> definitions [
-	^ self subclassResponsibility.
+{ #category : 'types' }
+TypeObjectiveCRudesheim class >> boolean [
+	^ Rudesheim ObjectiveC BooleanType uniqueInstance.
 ]
 
-{ #category : 'instance creation' }
-TypeObjectiveCRudesheim class >> forEncodingCharacter: anEncodingCharacter [
-	|
-		definition
-	|
-
-	definition :=
-		self definitions
-			detect:
-			[ :each |
-				each first = anEncodingCharacter.
-			].
-
-	^ self new
-		encoding:	anEncodingCharacter;
-		basicTypeName:	definition second;
-		yourself.
+{ #category : 'types' }
+TypeObjectiveCRudesheim class >> classObject [
+	^ Rudesheim ObjectiveC ClassType uniqueInstance.
 ]
 
-{ #category : 'instance creation' }
-TypeObjectiveCRudesheim class >> fromEncodingCharacter: anEncodingCharacter [
-	^ self allSubclasses
+{ #category : 'definitions' }
+TypeObjectiveCRudesheim class >> derivedTypes [
+	^ Rudesheim ObjectiveC DerivedType allSubclasses.
+]
+
+{ #category : 'types' }
+TypeObjectiveCRudesheim class >> object [
+	^ Rudesheim ObjectiveC ObjectType uniqueInstance.
+]
+
+{ #category : 'types' }
+TypeObjectiveCRudesheim class >> pointer [
+	^ Rudesheim ObjectiveC PointerType uniqueInstance.
+]
+
+{ #category : 'types' }
+TypeObjectiveCRudesheim class >> selector [
+	^ Rudesheim ObjectiveC SelectorType uniqueInstance.
+]
+
+{ #category : 'types' }
+TypeObjectiveCRudesheim class >> string [
+	^ Rudesheim ObjectiveC StringType uniqueInstance.
+]
+
+{ #category : 'types' }
+TypeObjectiveCRudesheim class >> typeForEncoding: anEncodingCharacter [
+	self derivedTypes
 		detect:
 		[ :each |
 			each
@@ -53,115 +113,29 @@ TypeObjectiveCRudesheim class >> fromEncodingCharacter: anEncodingCharacter [
 		]
 		ifFound:
 		[ :each |
-			each
-				forEncodingCharacter:	anEncodingCharacter.
-		]
-		ifNone:
-		[
-			(
-				UnsupportedTypeErrorObjectiveCRudesheim
-					encoding:	anEncodingCharacter
-			) signal.
+			^ each uniqueInstance.
 		].
-]
 
-{ #category : 'accessing' }
-TypeObjectiveCRudesheim >> basicType [
-	^ TFBasicType
-		perform:	self basicTypeName.
-]
+	self basicTypeDefinitions
+		detect:
+		[ :each |
+			each first = anEncodingCharacter.
+		]
+		ifFound:
+		[ :each |
+			^ TFBasicType
+				perform:	each second.
+		].
 
-{ #category : 'accessing' }
-TypeObjectiveCRudesheim >> basicTypeName [
-	^ basicTypeName.
-]
-
-{ #category : 'accessing' }
-TypeObjectiveCRudesheim >> basicTypeName: aBasicTypeNameSymbol [
-	basicTypeName := aBasicTypeNameSymbol.
-]
-
-{ #category : 'accessing' }
-TypeObjectiveCRudesheim >> encoding [
-	^ encoding.
-]
-
-{ #category : 'accessing' }
-TypeObjectiveCRudesheim >> encoding: anEncodingCharacter [
-	encoding := anEncodingCharacter.
-]
-
-{ #category : 'marshalling' }
-TypeObjectiveCRudesheim >> marshal: aValueObject [
-	^ aValueObject
-		marshalForTypeObjectiveC:	self.
-]
-
-{ #category : 'marshalling' }
-TypeObjectiveCRudesheim >> marshalAddress: anAddressExternalAddress [
-	^ self
-		marshalUnsupported:	anAddressExternalAddress.
-]
-
-{ #category : 'marshalling' }
-TypeObjectiveCRudesheim >> marshalBoolean: aBooleanBoolean [
-	^ self
-		marshalUnsupported:	aBooleanBoolean.
-]
-
-{ #category : 'marshalling' }
-TypeObjectiveCRudesheim >> marshalFloat: aFloatFloat [
-	^ self
-		marshalUnsupported:	aFloatFloat.
-]
-
-{ #category : 'marshalling' }
-TypeObjectiveCRudesheim >> marshalInteger: anIntegerInteger [
-	^ self
-		marshalUnsupported:	anIntegerInteger.
-]
-
-{ #category : 'marshalling' }
-TypeObjectiveCRudesheim >> marshalNil: aNilObject [
-	^ self
-		marshalUnsupported:	aNilObject.
-]
-
-{ #category : 'marshalling' }
-TypeObjectiveCRudesheim >> marshalNumber: aNumberNumber [
-	^ self
-		marshalUnsupported:	aNumberNumber.
-]
-
-{ #category : 'marshalling' }
-TypeObjectiveCRudesheim >> marshalObject: anObjectObjectObjectiveCRudesheim [
-	^ self
-		marshalUnsupported:	anObjectObjectObjectiveCRudesheim.
-]
-
-{ #category : 'marshalling' }
-TypeObjectiveCRudesheim >> marshalString: aStringString [
-	^ self
-		marshalUnsupported:	aStringString.
-]
-
-{ #category : 'marshalling' }
-TypeObjectiveCRudesheim >> marshalUnsupported: aValueObject [
 	^
 	(
-		MarshalErrorObjectiveCRudesheim
-			type:	self
-			badValue:	aValueObject
+		Rudesheim ObjectiveC UnsupportedTypeError
+			encoding:	anEncodingCharacter
 	) signal.
 ]
 
-{ #category : 'releasing' }
-TypeObjectiveCRudesheim >> release: aRawObject [
-	^ self.
-]
-
-{ #category : 'unmarshalling' }
-TypeObjectiveCRudesheim >> unmarshal: aRawObject
-receiver: aReceiverObject [
-	^ aRawObject.
+{ #category : 'types' }
+TypeObjectiveCRudesheim class >> typesForEncodingString: anEncodingString [
+	^ Rudesheim ObjectiveC Parser
+		parse:	anEncodingString.
 ]

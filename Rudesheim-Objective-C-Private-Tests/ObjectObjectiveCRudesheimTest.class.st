@@ -7,7 +7,7 @@ Class {
 
 { #category : 'tests' }
 ObjectObjectiveCRudesheimTest >> numberInterface [
-	^ ClassObjectiveCRudesheim
+	^ Rudesheim ObjectiveC Class
 		named:	'NSNumber'.
 ]
 
@@ -26,7 +26,8 @@ ObjectObjectiveCRudesheimTest >> testBooleanReturn [
 		(
 			number
 				isEqualToNumber:	number
-		) isNotNil.
+		)
+		equals:	true.
 ]
 
 { #category : 'tests' }
@@ -43,7 +44,7 @@ ObjectObjectiveCRudesheimTest >> testClassIsPassedAndReturnedAsClassObject [
 		assert:	number class
 		equals:
 		(
-			ObjectObjectiveCRudesheim
+			Rudesheim ObjectiveC Object
 				interfaceOfObject:	number address
 		).
 
@@ -91,24 +92,27 @@ ObjectObjectiveCRudesheimTest >> testGeneratedMethodIsInstalled [
 ]
 
 { #category : 'tests' }
-ObjectObjectiveCRudesheimTest >> testIntegerArgumentIsAcceptedForDouble [
+ObjectObjectiveCRudesheimTest >> testIntegerArgumentIsRejectedForDouble [
 	self
-		assert:
-		(
+		should:
+		[
 			self numberInterface
-				numberWithDouble:	3
-		) doubleValue
-		equals:	3.0.
+				numberWithDouble:	3.
+		]
+		raise:	Rudesheim ObjectiveC ArgumentsRejectedError.
 ]
 
 { #category : 'tests' }
 ObjectObjectiveCRudesheimTest >> testInterfaceHierarchyFollowsObjectiveC [
 	|
+		bridge
 		interface
 	|
 
+	bridge := Rudesheim ObjectiveC.
+
 	interface :=
-		ObjectObjectiveCRudesheim
+		bridge Object
 			interfaceNamed:	'NSMutableArray'.
 
 	self
@@ -117,7 +121,7 @@ ObjectObjectiveCRudesheimTest >> testInterfaceHierarchyFollowsObjectiveC [
 			interface
 				inheritsFrom:
 				(
-					ObjectObjectiveCRudesheim
+					bridge Object
 						interfaceNamed:	'NSArray'
 				)
 		).
@@ -131,7 +135,40 @@ ObjectObjectiveCRudesheimTest >> testMarshalErrorBeforeCall [
 			self numberInterface
 				numberWithDouble:	'abc'.
 		]
-		raise:	MarshalErrorObjectiveCRudesheim.
+		raise:	Rudesheim ObjectiveC ArgumentsRejectedError.
+]
+
+{ #category : 'tests' }
+ObjectObjectiveCRudesheimTest >> testNilArgumentIsAccepted [
+	|
+		number
+	|
+
+	number :=
+		self numberInterface
+			numberWithDouble:	1.0.
+
+	self
+		assert:
+		(
+			number
+				isEqual:	nil
+		)
+		equals:	false.
+]
+
+{ #category : 'tests' }
+ObjectObjectiveCRudesheimTest >> testNilReturnRaises [
+	self
+		should:
+		[
+			(
+				Rudesheim ObjectiveC Class
+					named:	'NSDictionary'
+			) dictionary
+				objectForKey:	'missing'.
+		]
+		raise:	Rudesheim ObjectiveC NilReturnError.
 ]
 
 { #category : 'tests' }
@@ -142,7 +179,7 @@ ObjectObjectiveCRudesheimTest >> testStringArgument [
 
 	string :=
 	(
-		ClassObjectiveCRudesheim
+		Rudesheim ObjectiveC Class
 			named:	'NSString'
 	)
 		stringWithUTF8String:	'Hello'.
@@ -153,14 +190,63 @@ ObjectObjectiveCRudesheimTest >> testStringArgument [
 ]
 
 { #category : 'tests' }
+ObjectObjectiveCRudesheimTest >> testStringReturn [
+	|
+		string
+	|
+
+	string :=
+	(
+		Rudesheim ObjectiveC Class
+			named:	'NSString'
+	)
+		stringWithUTF8String:	'Hello'.
+
+	self
+		assert:	string UTF8String
+		equals:	'Hello'.
+]
+
+{ #category : 'tests' }
+ObjectObjectiveCRudesheimTest >> testStringToObjectArgument [
+	|
+		dictionary
+	|
+
+	dictionary :=
+	(
+		Rudesheim ObjectiveC Class
+			named:	'NSMutableDictionary'
+	) dictionary.
+
+	dictionary
+		setObject:	'value'
+		forKey:	'key'.
+
+	self
+		assert:
+		(
+			dictionary
+				objectForKey:	'key'
+		) UTF8String
+		equals:	'value'.
+]
+
+{ #category : 'tests' }
 ObjectObjectiveCRudesheimTest >> testUnknownClass [
+	|
+		bridge
+	|
+
+	bridge := Rudesheim ObjectiveC.
+
 	self
 		should:
 		[
-			ClassObjectiveCRudesheim
+			bridge Class
 				named:	'ThisClassDoesNotExist'.
 		]
-		raise:	UnknownClassErrorObjectiveCRudesheim.
+		raise:	bridge UnknownClassError.
 ]
 
 { #category : 'tests' }
@@ -170,5 +256,22 @@ ObjectObjectiveCRudesheimTest >> testUnknownSelector [
 		[
 			self numberInterface thisSelectorDoesNotExist.
 		]
-		raise:	UnknownSelectorErrorObjectiveCRudesheim.
+		raise:	Rudesheim ObjectiveC UnknownSelectorError.
+]
+
+{ #category : 'tests' }
+ObjectObjectiveCRudesheimTest >> testVoidReturnsReceiver [
+	|
+		dictionary
+	|
+
+	dictionary :=
+	(
+		Rudesheim ObjectiveC Class
+			named:	'NSMutableDictionary'
+	) dictionary.
+
+	self
+		assert:	dictionary removeAllObjects
+		equals:	dictionary.
 ]
