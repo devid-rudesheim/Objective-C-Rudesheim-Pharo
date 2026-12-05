@@ -37,7 +37,7 @@ ParserObjectiveCRudesheim >> nextType [
 	character := self stream next.
 
 	type :=
-		TypeObjectiveCRudesheim
+		Rudesheim ObjectiveC Type
 			fromEncodingCharacter:	character.
 
 	self
@@ -120,7 +120,7 @@ ParserObjectiveCRudesheim >> skipObjectSuffix [
 		[
 			^
 			(
-				UnsupportedTypeErrorObjectiveCRudesheim
+				Rudesheim ObjectiveC UnsupportedTypeError
 					encoding:	$?
 			) signal.
 		].

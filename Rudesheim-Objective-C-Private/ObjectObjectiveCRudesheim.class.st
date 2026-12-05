@@ -148,7 +148,7 @@ ObjectObjectiveCRudesheim class >> interfaceOfObject: anObjectAddress [
 		library
 	|
 
-	library := LibraryObjectiveCRudesheim uniqueInstance.
+	library := Rudesheim ObjectiveC Library uniqueInstance.
 
 	^ self
 		interfaceNamed:
@@ -215,7 +215,7 @@ ObjectObjectiveCRudesheim class >> newClassSignatureOf: aSelectorSymbol [
 		library
 	|
 
-	library := LibraryObjectiveCRudesheim uniqueInstance.
+	library := Rudesheim ObjectiveC Library uniqueInstance.
 
 	^ self
 		signatureOf:	aSelectorSymbol
@@ -237,7 +237,7 @@ ObjectObjectiveCRudesheim class >> newInstanceSignatureOf: aSelectorSymbol [
 		library
 	|
 
-	library := LibraryObjectiveCRudesheim uniqueInstance.
+	library := Rudesheim ObjectiveC Library uniqueInstance.
 
 	^ self
 		signatureOf:	aSelectorSymbol
@@ -261,7 +261,7 @@ ObjectObjectiveCRudesheim class >> newInterfaceNamed: anObjectiveCClassNameStrin
 		interface
 	|
 
-	library := LibraryObjectiveCRudesheim uniqueInstance.
+	library := Rudesheim ObjectiveC Library uniqueInstance.
 
 	classAddress :=
 		library
@@ -272,7 +272,7 @@ ObjectObjectiveCRudesheim class >> newInterfaceNamed: anObjectiveCClassNameStrin
 		[
 			^
 			(
-				UnknownClassErrorObjectiveCRudesheim
+				Rudesheim ObjectiveC UnknownClassError
 					className:	anObjectiveCClassNameString
 			) signal.
 		].
@@ -287,7 +287,7 @@ ObjectObjectiveCRudesheim class >> newInterfaceNamed: anObjectiveCClassNameStrin
 
 { #category : 'accessing' }
 ObjectObjectiveCRudesheim class >> objectiveCClass [
-	^ LibraryObjectiveCRudesheim uniqueInstance
+	^ Rudesheim ObjectiveC Library uniqueInstance
 		lookupClass:	self objectiveCClassName.
 ]
 
@@ -310,13 +310,13 @@ ObjectObjectiveCRudesheim class >> parentInterfaceOf: aSuperclassAddress [
 	aSuperclassAddress isNull
 		ifTrue:
 		[
-			^ ObjectObjectiveCRudesheim.
+			^ Rudesheim ObjectiveC Object.
 		].
 
 	^ self
 		interfaceNamed:
 		(
-			LibraryObjectiveCRudesheim uniqueInstance
+			Rudesheim ObjectiveC Library uniqueInstance
 				nameOfClass:	aSuperclassAddress
 		).
 ]
@@ -329,17 +329,17 @@ method: aMethodAddress [
 		[
 			^
 			(
-				UnknownSelectorErrorObjectiveCRudesheim
+				Rudesheim ObjectiveC UnknownSelectorError
 					selector:	aSelectorSymbol
 					className:	self objectiveCClassName
 			) signal.
 		].
 
-	^ SignatureObjectiveCRudesheim
+	^ Rudesheim ObjectiveC Signature
 		selector:	aSelectorSymbol
 		encoding:
 		(
-			LibraryObjectiveCRudesheim uniqueInstance
+			Rudesheim ObjectiveC Library uniqueInstance
 				typeEncodingOf:	aMethodAddress
 		).
 ]
@@ -348,7 +348,7 @@ method: aMethodAddress [
 ObjectObjectiveCRudesheim class >> stringFrom: aStringString [
 	^
 	(
-		ClassObjectiveCRudesheim
+		Rudesheim ObjectiveC Class
 			named:	'NSString'
 	)
 		stringWithUTF8String:	aStringString asString.
