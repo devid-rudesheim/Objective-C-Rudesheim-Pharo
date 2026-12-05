@@ -1,0 +1,32 @@
+Class {
+	#name : 'UnsupportedTypeErrorObjectiveCRudesheim',
+	#superclass : 'ErrorObjectiveCRudesheim',
+	#instVars : [
+		'encoding'
+	],
+	#category : 'Rudesheim-Objective-C-Private-Error',
+	#package : 'Rudesheim-Objective-C-Private',
+	#tag : 'Error'
+}
+
+{ #category : 'instance creation' }
+UnsupportedTypeErrorObjectiveCRudesheim class >> encoding: anEncodingCharacter [
+	^ self new
+		encoding:	anEncodingCharacter;
+		yourself.
+]
+
+{ #category : 'accessing' }
+UnsupportedTypeErrorObjectiveCRudesheim >> encoding [
+	^ encoding.
+]
+
+{ #category : 'accessing' }
+UnsupportedTypeErrorObjectiveCRudesheim >> encoding: anEncodingCharacter [
+	encoding := anEncodingCharacter.
+]
+
+{ #category : 'accessing' }
+UnsupportedTypeErrorObjectiveCRudesheim >> messageText [
+	^ 'Unsupported Objective-C type encoding: ' , self encoding printString.
+]

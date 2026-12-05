@@ -1,0 +1,264 @@
+Class {
+	#name : 'SignatureObjectiveCRudesheim',
+	#superclass : 'Object',
+	#instVars : [
+		'selector',
+		'returnType',
+		'receiverType',
+		'commandType',
+		'argumentTypes',
+		'function',
+		'session'
+	],
+	#category : 'Rudesheim-Objective-C-Private-Signature',
+	#package : 'Rudesheim-Objective-C-Private',
+	#tag : 'Signature'
+}
+
+{ #category : 'instance creation' }
+SignatureObjectiveCRudesheim class >> selector: aSelectorSymbol
+encoding: anEncodingString [
+	|
+		types
+	|
+
+	types :=
+		ParserObjectiveCRudesheim
+			parse:	anEncodingString.
+
+	^ self new
+		selector:	aSelectorSymbol;
+		returnType:	types first;
+		receiverType:
+		(
+			types
+				at:	2
+		);
+		commandType:
+		(
+			types
+				at:	3
+		);
+		argumentTypes:
+		(
+			types
+				allButFirst:	3
+		) asArray;
+		yourself.
+]
+
+{ #category : 'accessing' }
+SignatureObjectiveCRudesheim >> argumentTypes [
+	^ argumentTypes.
+]
+
+{ #category : 'accessing' }
+SignatureObjectiveCRudesheim >> argumentTypes: anArgumentTypesArray [
+	argumentTypes := anArgumentTypesArray.
+]
+
+{ #category : 'accessing' }
+SignatureObjectiveCRudesheim >> arity [
+	^ self argumentTypes size.
+]
+
+{ #category : 'sending' }
+SignatureObjectiveCRudesheim >> checkArity: anArgumentsArray [
+	anArgumentsArray size = self arity
+		ifTrue:
+		[
+			^ self.
+		].
+
+	^
+	(
+		ArityErrorObjectiveCRudesheim
+			selector:	self selector
+			expected:	self arity
+			actual:	anArgumentsArray size
+	) signal.
+]
+
+{ #category : 'accessing' }
+SignatureObjectiveCRudesheim >> commandType [
+	^ commandType.
+]
+
+{ #category : 'accessing' }
+SignatureObjectiveCRudesheim >> commandType: aCommandTypeTypeObjectiveCRudesheim [
+	commandType := aCommandTypeTypeObjectiveCRudesheim.
+]
+
+{ #category : 'function' }
+SignatureObjectiveCRudesheim >> defaultFunction [
+	^ TFExternalFunction
+		name:	'objc_msgSend'
+		moduleName:	LibraryObjectiveCRudesheim uniqueInstance macLibraryName
+		parameterTypes:
+		(
+			self parameterTypes
+				collect:
+				[ :each |
+					each basicType.
+				]
+		)
+		returnType:	self returnType basicType.
+]
+
+{ #category : 'function' }
+SignatureObjectiveCRudesheim >> function [
+	self session == Smalltalk session
+		ifFalse:
+		[
+			self resetFunction.
+		].
+
+	^ function.
+]
+
+{ #category : 'accessing' }
+SignatureObjectiveCRudesheim >> function: aFunctionTFExternalFunction [
+	function := aFunctionTFExternalFunction.
+]
+
+{ #category : 'sending' }
+SignatureObjectiveCRudesheim >> marshalArgument: aValueObject
+type: aTypeTypeObjectiveCRudesheim
+index: anIndexInteger [
+	^
+	[
+		aTypeTypeObjectiveCRudesheim
+			marshal:	aValueObject.
+	]
+		on:	MarshalErrorObjectiveCRudesheim
+		do:
+		[ :error |
+			error
+				selector:	self selector;
+				argumentIndex:	anIndexInteger;
+				pass.
+		].
+]
+
+{ #category : 'sending' }
+SignatureObjectiveCRudesheim >> marshalArguments: anArgumentsArray [
+	self
+		checkArity:	anArgumentsArray.
+
+	^ self argumentTypes
+		withIndexCollect:
+		[ :each :index |
+			self
+				marshalArgument:
+				(
+					anArgumentsArray
+						at:	index
+				)
+				type:	each
+				index:	index.
+		].
+]
+
+{ #category : 'accessing' }
+SignatureObjectiveCRudesheim >> parameterTypes [
+	^
+	{
+		self receiverType.
+		self commandType
+	} , self argumentTypes.
+]
+
+{ #category : 'accessing' }
+SignatureObjectiveCRudesheim >> receiverType [
+	^ receiverType.
+]
+
+{ #category : 'accessing' }
+SignatureObjectiveCRudesheim >> receiverType: aReceiverTypeTypeObjectiveCRudesheim [
+	receiverType := aReceiverTypeTypeObjectiveCRudesheim.
+]
+
+{ #category : 'sending' }
+SignatureObjectiveCRudesheim >> release: aMarshalledArray [
+	self argumentTypes
+		with:	aMarshalledArray
+		do:
+		[ :type :raw |
+			type
+				release:	raw.
+		].
+]
+
+{ #category : 'function' }
+SignatureObjectiveCRudesheim >> resetFunction [
+	self
+		session:	Smalltalk session.
+
+	self
+		function:	self defaultFunction.
+]
+
+{ #category : 'accessing' }
+SignatureObjectiveCRudesheim >> returnType [
+	^ returnType.
+]
+
+{ #category : 'accessing' }
+SignatureObjectiveCRudesheim >> returnType: aReturnTypeTypeObjectiveCRudesheim [
+	returnType := aReturnTypeTypeObjectiveCRudesheim.
+]
+
+{ #category : 'accessing' }
+SignatureObjectiveCRudesheim >> selector [
+	^ selector.
+]
+
+{ #category : 'accessing' }
+SignatureObjectiveCRudesheim >> selector: aSelectorSymbol [
+	selector := aSelectorSymbol.
+]
+
+{ #category : 'sending' }
+SignatureObjectiveCRudesheim >> sendTo: aReceiverObject
+arguments: anArgumentsArray [
+	|
+		marshalled
+		raw
+	|
+
+	marshalled :=
+		self
+			marshalArguments:	anArgumentsArray.
+
+	raw :=
+	[
+		TFSameThreadRunner uniqueInstance
+			invokeFunction:	self function
+			withArguments:
+			{
+				self receiverType
+					marshal:	aReceiverObject.
+				self commandType
+					marshal:	self selector
+			} , marshalled.
+	]
+		ensure:
+		[
+			self
+				release:	marshalled.
+		].
+
+	^ self returnType
+		unmarshal:	raw
+		receiver:	aReceiverObject.
+]
+
+{ #category : 'accessing' }
+SignatureObjectiveCRudesheim >> session [
+	^ session.
+]
+
+{ #category : 'accessing' }
+SignatureObjectiveCRudesheim >> session: aSessionObject [
+	session := aSessionObject.
+]
