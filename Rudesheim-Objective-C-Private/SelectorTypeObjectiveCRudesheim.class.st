@@ -1,29 +1,47 @@
 Class {
 	#name : 'SelectorTypeObjectiveCRudesheim',
-	#superclass : 'TypeObjectiveCRudesheim',
+	#superclass : 'DerivedTypeObjectiveCRudesheim',
 	#category : 'Rudesheim-Objective-C-Private-Type',
 	#package : 'Rudesheim-Objective-C-Private',
 	#tag : 'Type'
 }
 
-{ #category : 'instance creation' }
-SelectorTypeObjectiveCRudesheim class >> definitions [
+{ #category : 'accessing' }
+SelectorTypeObjectiveCRudesheim class >> basicType [
+	^ TFBasicType pointer.
+]
+
+{ #category : 'definitions' }
+SelectorTypeObjectiveCRudesheim class >> encodingCharacters [
 	^
 	{
-		{
-			$:.
-			#pointer
-		}
+		$:
 	}.
 ]
 
 { #category : 'marshalling' }
-SelectorTypeObjectiveCRudesheim >> marshalAddress: anAddressExternalAddress [
-	^ anAddressExternalAddress.
+SelectorTypeObjectiveCRudesheim class >> marshallToPrimitive: aValueObject [
+	aValueObject isString
+		ifTrue:
+		[
+			^ Rudesheim ObjectiveC Library uniqueInstance
+				registerSelector:	aValueObject asString.
+		].
+
+	(
+		aValueObject
+			isKindOf:	ExternalAddress
+	)
+		ifTrue:
+		[
+			^ aValueObject.
+		].
+
+	^ self
+		signalMarshalErrorFor:	aValueObject.
 ]
 
-{ #category : 'marshalling' }
-SelectorTypeObjectiveCRudesheim >> marshalString: aStringString [
-	^ Rudesheim ObjectiveC Library uniqueInstance
-		registerSelector:	aStringString asString.
+{ #category : 'accessing' }
+SelectorTypeObjectiveCRudesheim class >> typeName [
+	^ 'selector'.
 ]

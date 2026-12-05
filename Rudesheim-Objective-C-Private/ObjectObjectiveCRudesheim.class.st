@@ -67,7 +67,7 @@ ObjectObjectiveCRudesheim class >> fromAddress: anAddressExternalAddress [
 	anAddressExternalAddress isNull
 		ifTrue:
 		[
-			^ nil.
+			^ Rudesheim ObjectiveC NilReturnError new signal.
 		].
 
 	^
@@ -389,12 +389,6 @@ ObjectObjectiveCRudesheim >> doesNotUnderstand: aMessageMessage [
 
 	^ aMessageMessage
 		sendTo:	self.
-]
-
-{ #category : 'sending' }
-ObjectObjectiveCRudesheim >> marshalForTypeObjectiveC: aTypeTypeObjectiveCRudesheim [
-	^ aTypeTypeObjectiveCRudesheim
-		marshalObject:	self.
 ]
 
 { #category : 'printing' }

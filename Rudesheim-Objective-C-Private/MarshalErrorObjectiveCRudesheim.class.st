@@ -3,7 +3,7 @@ Class {
 	#superclass : 'ErrorObjectiveCRudesheim',
 	#instVars : [
 		'argumentIndex',
-		'type',
+		'expected',
 		'badValue'
 	],
 	#category : 'Rudesheim-Objective-C-Private-Error',
@@ -12,10 +12,10 @@ Class {
 }
 
 { #category : 'instance creation' }
-MarshalErrorObjectiveCRudesheim class >> type: aTypeTypeObjectiveCRudesheim
+MarshalErrorObjectiveCRudesheim class >> expected: anExpectedString
 badValue: aBadValueObject [
 	^ self new
-		type:	aTypeTypeObjectiveCRudesheim;
+		expected:	anExpectedString;
 		badValue:	aBadValueObject;
 		yourself.
 ]
@@ -41,16 +41,16 @@ MarshalErrorObjectiveCRudesheim >> badValue: aBadValueObject [
 ]
 
 { #category : 'accessing' }
+MarshalErrorObjectiveCRudesheim >> expected [
+	^ expected.
+]
+
+{ #category : 'accessing' }
+MarshalErrorObjectiveCRudesheim >> expected: anExpectedString [
+	expected := anExpectedString.
+]
+
+{ #category : 'accessing' }
 MarshalErrorObjectiveCRudesheim >> messageText [
-	^ self selector printString , ' argument ' , self argumentIndex printString , ' (' , self type encoding printString , '): cannot pass ' , self badValue printString.
-]
-
-{ #category : 'accessing' }
-MarshalErrorObjectiveCRudesheim >> type [
-	^ type.
-]
-
-{ #category : 'accessing' }
-MarshalErrorObjectiveCRudesheim >> type: aTypeTypeObjectiveCRudesheim [
-	type := aTypeTypeObjectiveCRudesheim.
+	^ self selector printString , ' argument ' , self argumentIndex printString , ' (' , self expected , '): cannot pass ' , self badValue printString.
 ]
