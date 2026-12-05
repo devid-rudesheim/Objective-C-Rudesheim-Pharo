@@ -57,6 +57,12 @@ TypeObjectiveCRudesheimTest >> testDoubleAcceptsIntegerAndFloat [
 
 { #category : 'tests' }
 TypeObjectiveCRudesheimTest >> testDoubleRejectsStringAndNil [
+	|
+		bridge
+	|
+
+	bridge := Rudesheim ObjectiveC.
+
 	self
 		should:
 		[
@@ -66,7 +72,7 @@ TypeObjectiveCRudesheimTest >> testDoubleRejectsStringAndNil [
 			)
 				marshal:	'abc'.
 		]
-		raise:	Rudesheim ObjectiveC MarshalError.
+		raise:	bridge MarshalError.
 
 	self
 		should:
@@ -77,11 +83,17 @@ TypeObjectiveCRudesheimTest >> testDoubleRejectsStringAndNil [
 			)
 				marshal:	nil.
 		]
-		raise:	Rudesheim ObjectiveC MarshalError.
+		raise:	bridge MarshalError.
 ]
 
 { #category : 'tests' }
 TypeObjectiveCRudesheimTest >> testIntegerRejectsFloatAndOutOfRange [
+	|
+		bridge
+	|
+
+	bridge := Rudesheim ObjectiveC.
+
 	self
 		should:
 		[
@@ -91,7 +103,7 @@ TypeObjectiveCRudesheimTest >> testIntegerRejectsFloatAndOutOfRange [
 			)
 				marshal:	1.5.
 		]
-		raise:	Rudesheim ObjectiveC MarshalError.
+		raise:	bridge MarshalError.
 
 	self
 		should:
@@ -102,7 +114,7 @@ TypeObjectiveCRudesheimTest >> testIntegerRejectsFloatAndOutOfRange [
 			)
 				marshal:	256.
 		]
-		raise:	Rudesheim ObjectiveC MarshalError.
+		raise:	bridge MarshalError.
 
 	self
 		assert:

@@ -104,11 +104,14 @@ ObjectObjectiveCRudesheimTest >> testIntegerArgumentIsAcceptedForDouble [
 { #category : 'tests' }
 ObjectObjectiveCRudesheimTest >> testInterfaceHierarchyFollowsObjectiveC [
 	|
+		bridge
 		interface
 	|
 
+	bridge := Rudesheim ObjectiveC.
+
 	interface :=
-		Rudesheim ObjectiveC Object
+		bridge Object
 			interfaceNamed:	'NSMutableArray'.
 
 	self
@@ -117,7 +120,7 @@ ObjectObjectiveCRudesheimTest >> testInterfaceHierarchyFollowsObjectiveC [
 			interface
 				inheritsFrom:
 				(
-					Rudesheim ObjectiveC Object
+					bridge Object
 						interfaceNamed:	'NSArray'
 				)
 		).
@@ -154,13 +157,19 @@ ObjectObjectiveCRudesheimTest >> testStringArgument [
 
 { #category : 'tests' }
 ObjectObjectiveCRudesheimTest >> testUnknownClass [
+	|
+		bridge
+	|
+
+	bridge := Rudesheim ObjectiveC.
+
 	self
 		should:
 		[
-			Rudesheim ObjectiveC Class
+			bridge Class
 				named:	'ThisClassDoesNotExist'.
 		]
-		raise:	Rudesheim ObjectiveC UnknownClassError.
+		raise:	bridge UnknownClassError.
 ]
 
 { #category : 'tests' }

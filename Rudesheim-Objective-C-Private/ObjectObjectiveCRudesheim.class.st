@@ -256,12 +256,14 @@ ObjectObjectiveCRudesheim class >> newInstanceSignatureOf: aSelectorSymbol [
 { #category : 'interfaces' }
 ObjectObjectiveCRudesheim class >> newInterfaceNamed: anObjectiveCClassNameString [
 	|
+		bridge
 		library
 		classAddress
 		interface
 	|
 
-	library := Rudesheim ObjectiveC Library uniqueInstance.
+	bridge := Rudesheim ObjectiveC.
+	library := bridge Library uniqueInstance.
 
 	classAddress :=
 		library
@@ -272,7 +274,7 @@ ObjectObjectiveCRudesheim class >> newInterfaceNamed: anObjectiveCClassNameStrin
 		[
 			^
 			(
-				Rudesheim ObjectiveC UnknownClassError
+				bridge UnknownClassError
 					className:	anObjectiveCClassNameString
 			) signal.
 		].
@@ -307,16 +309,22 @@ ObjectObjectiveCRudesheim class >> objectiveCClassName: anObjectiveCClassNameStr
 
 { #category : 'interfaces' }
 ObjectObjectiveCRudesheim class >> parentInterfaceOf: aSuperclassAddress [
+	|
+		bridge
+	|
+
+	bridge := Rudesheim ObjectiveC.
+
 	aSuperclassAddress isNull
 		ifTrue:
 		[
-			^ Rudesheim ObjectiveC Object.
+			^ bridge Object.
 		].
 
 	^ self
 		interfaceNamed:
 		(
-			Rudesheim ObjectiveC Library uniqueInstance
+			bridge Library uniqueInstance
 				nameOfClass:	aSuperclassAddress
 		).
 ]
@@ -324,22 +332,28 @@ ObjectObjectiveCRudesheim class >> parentInterfaceOf: aSuperclassAddress [
 { #category : 'signatures' }
 ObjectObjectiveCRudesheim class >> signatureOf: aSelectorSymbol
 method: aMethodAddress [
+	|
+		bridge
+	|
+
+	bridge := Rudesheim ObjectiveC.
+
 	aMethodAddress isNull
 		ifTrue:
 		[
 			^
 			(
-				Rudesheim ObjectiveC UnknownSelectorError
+				bridge UnknownSelectorError
 					selector:	aSelectorSymbol
 					className:	self objectiveCClassName
 			) signal.
 		].
 
-	^ Rudesheim ObjectiveC Signature
+	^ bridge Signature
 		selector:	aSelectorSymbol
 		encoding:
 		(
-			Rudesheim ObjectiveC Library uniqueInstance
+			bridge Library uniqueInstance
 				typeEncodingOf:	aMethodAddress
 		).
 ]
