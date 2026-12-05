@@ -10,10 +10,10 @@ ParserObjectiveCRudesheimTest >> testBlockIsUnsupported [
 	self
 		should:
 		[
-			ParserObjectiveCRudesheim
+			Rudesheim ObjectiveC Parser
 				parse:	'v24@0:8@?16'.
 		]
-		raise:	UnsupportedTypeErrorObjectiveCRudesheim.
+		raise:	Rudesheim ObjectiveC UnsupportedTypeError.
 ]
 
 { #category : 'tests' }
@@ -23,12 +23,12 @@ ParserObjectiveCRudesheimTest >> testDoubleArgument [
 	|
 
 	types :=
-		ParserObjectiveCRudesheim
+		Rudesheim ObjectiveC Parser
 			parse:	'v24@0:8d16'.
 
 	self
 		assert:	types last class
-		equals:	FloatingPointTypeObjectiveCRudesheim.
+		equals:	Rudesheim ObjectiveC FloatingPointType.
 
 	self
 		assert:	types last encoding
@@ -42,7 +42,7 @@ ParserObjectiveCRudesheimTest >> testPointerToStructIsSkipped [
 	|
 
 	types :=
-		ParserObjectiveCRudesheim
+		Rudesheim ObjectiveC Parser
 			parse:	'v32@0:8^{CGRect={CGPoint=dd}{CGSize=dd}}16q24'.
 
 	self
@@ -51,7 +51,7 @@ ParserObjectiveCRudesheimTest >> testPointerToStructIsSkipped [
 
 	self
 		assert:	types last class
-		equals:	IntegerTypeObjectiveCRudesheim.
+		equals:	Rudesheim ObjectiveC IntegerType.
 ]
 
 { #category : 'tests' }
@@ -61,7 +61,7 @@ ParserObjectiveCRudesheimTest >> testQualifierAndClassNameAreSkipped [
 	|
 
 	types :=
-		ParserObjectiveCRudesheim
+		Rudesheim ObjectiveC Parser
 			parse:	'@"NSString"24@0:8r*16'.
 
 	self
@@ -70,7 +70,7 @@ ParserObjectiveCRudesheimTest >> testQualifierAndClassNameAreSkipped [
 
 	self
 		assert:	types last class
-		equals:	PointerTypeObjectiveCRudesheim.
+		equals:	Rudesheim ObjectiveC PointerType.
 ]
 
 { #category : 'tests' }
@@ -78,10 +78,10 @@ ParserObjectiveCRudesheimTest >> testStructIsUnsupported [
 	self
 		should:
 		[
-			ParserObjectiveCRudesheim
+			Rudesheim ObjectiveC Parser
 				parse:	'{CGRect={CGPoint=dd}{CGSize=dd}}16@0:8'.
 		]
-		raise:	UnsupportedTypeErrorObjectiveCRudesheim.
+		raise:	Rudesheim ObjectiveC UnsupportedTypeError.
 ]
 
 { #category : 'tests' }
@@ -91,7 +91,7 @@ ParserObjectiveCRudesheimTest >> testVoidReturnWithObjectArgument [
 	|
 
 	types :=
-		ParserObjectiveCRudesheim
+		Rudesheim ObjectiveC Parser
 			parse:	'v24@0:8@16'.
 
 	self
@@ -105,9 +105,9 @@ ParserObjectiveCRudesheimTest >> testVoidReturnWithObjectArgument [
 		) asArray
 		equals:
 		{
-			VoidTypeObjectiveCRudesheim.
-			ObjectTypeObjectiveCRudesheim.
-			SelectorTypeObjectiveCRudesheim.
-			ObjectTypeObjectiveCRudesheim
+			Rudesheim ObjectiveC VoidType.
+			Rudesheim ObjectiveC ObjectType.
+			Rudesheim ObjectiveC SelectorType.
+			Rudesheim ObjectiveC ObjectType
 		}.
 ]

@@ -27,7 +27,7 @@ TypeObjectiveCRudesheimTest >> testBooleanAcceptsOnlyBoolean [
 			)
 				marshal:	1.
 		]
-		raise:	MarshalErrorObjectiveCRudesheim.
+		raise:	Rudesheim ObjectiveC MarshalError.
 ]
 
 { #category : 'tests' }
@@ -66,7 +66,7 @@ TypeObjectiveCRudesheimTest >> testDoubleRejectsStringAndNil [
 			)
 				marshal:	'abc'.
 		]
-		raise:	MarshalErrorObjectiveCRudesheim.
+		raise:	Rudesheim ObjectiveC MarshalError.
 
 	self
 		should:
@@ -77,7 +77,7 @@ TypeObjectiveCRudesheimTest >> testDoubleRejectsStringAndNil [
 			)
 				marshal:	nil.
 		]
-		raise:	MarshalErrorObjectiveCRudesheim.
+		raise:	Rudesheim ObjectiveC MarshalError.
 ]
 
 { #category : 'tests' }
@@ -91,7 +91,7 @@ TypeObjectiveCRudesheimTest >> testIntegerRejectsFloatAndOutOfRange [
 			)
 				marshal:	1.5.
 		]
-		raise:	MarshalErrorObjectiveCRudesheim.
+		raise:	Rudesheim ObjectiveC MarshalError.
 
 	self
 		should:
@@ -102,7 +102,7 @@ TypeObjectiveCRudesheimTest >> testIntegerRejectsFloatAndOutOfRange [
 			)
 				marshal:	256.
 		]
-		raise:	MarshalErrorObjectiveCRudesheim.
+		raise:	Rudesheim ObjectiveC MarshalError.
 
 	self
 		assert:
@@ -140,11 +140,11 @@ TypeObjectiveCRudesheimTest >> testObjectRejectsFloat [
 			)
 				marshal:	1.5.
 		]
-		raise:	MarshalErrorObjectiveCRudesheim.
+		raise:	Rudesheim ObjectiveC MarshalError.
 ]
 
 { #category : 'tests' }
 TypeObjectiveCRudesheimTest >> type: anEncodingCharacter [
-	^ TypeObjectiveCRudesheim
+	^ Rudesheim ObjectiveC Type
 		fromEncodingCharacter:	anEncodingCharacter.
 ]

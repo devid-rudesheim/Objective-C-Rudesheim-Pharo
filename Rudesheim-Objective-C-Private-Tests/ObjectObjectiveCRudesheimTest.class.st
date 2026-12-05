@@ -7,7 +7,7 @@ Class {
 
 { #category : 'tests' }
 ObjectObjectiveCRudesheimTest >> numberInterface [
-	^ ClassObjectiveCRudesheim
+	^ Rudesheim ObjectiveC Class
 		named:	'NSNumber'.
 ]
 
@@ -43,7 +43,7 @@ ObjectObjectiveCRudesheimTest >> testClassIsPassedAndReturnedAsClassObject [
 		assert:	number class
 		equals:
 		(
-			ObjectObjectiveCRudesheim
+			Rudesheim ObjectiveC Object
 				interfaceOfObject:	number address
 		).
 
@@ -108,7 +108,7 @@ ObjectObjectiveCRudesheimTest >> testInterfaceHierarchyFollowsObjectiveC [
 	|
 
 	interface :=
-		ObjectObjectiveCRudesheim
+		Rudesheim ObjectiveC Object
 			interfaceNamed:	'NSMutableArray'.
 
 	self
@@ -117,7 +117,7 @@ ObjectObjectiveCRudesheimTest >> testInterfaceHierarchyFollowsObjectiveC [
 			interface
 				inheritsFrom:
 				(
-					ObjectObjectiveCRudesheim
+					Rudesheim ObjectiveC Object
 						interfaceNamed:	'NSArray'
 				)
 		).
@@ -131,7 +131,7 @@ ObjectObjectiveCRudesheimTest >> testMarshalErrorBeforeCall [
 			self numberInterface
 				numberWithDouble:	'abc'.
 		]
-		raise:	MarshalErrorObjectiveCRudesheim.
+		raise:	Rudesheim ObjectiveC MarshalError.
 ]
 
 { #category : 'tests' }
@@ -142,7 +142,7 @@ ObjectObjectiveCRudesheimTest >> testStringArgument [
 
 	string :=
 	(
-		ClassObjectiveCRudesheim
+		Rudesheim ObjectiveC Class
 			named:	'NSString'
 	)
 		stringWithUTF8String:	'Hello'.
@@ -157,10 +157,10 @@ ObjectObjectiveCRudesheimTest >> testUnknownClass [
 	self
 		should:
 		[
-			ClassObjectiveCRudesheim
+			Rudesheim ObjectiveC Class
 				named:	'ThisClassDoesNotExist'.
 		]
-		raise:	UnknownClassErrorObjectiveCRudesheim.
+		raise:	Rudesheim ObjectiveC UnknownClassError.
 ]
 
 { #category : 'tests' }
@@ -170,5 +170,5 @@ ObjectObjectiveCRudesheimTest >> testUnknownSelector [
 		[
 			self numberInterface thisSelectorDoesNotExist.
 		]
-		raise:	UnknownSelectorErrorObjectiveCRudesheim.
+		raise:	Rudesheim ObjectiveC UnknownSelectorError.
 ]
