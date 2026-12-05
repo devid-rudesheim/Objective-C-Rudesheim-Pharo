@@ -36,12 +36,8 @@ ParserObjectiveCRudesheimTest >> testDoubleArgument [
 			parse:	'v24@0:8d16'.
 
 	self
-		assert:	types last class
-		equals:	bridge FloatingPointType.
-
-	self
-		assert:	types last encoding
-		equals:	$d.
+		assert:	types last
+		equals:	TFBasicType double.
 ]
 
 { #category : 'tests' }
@@ -62,8 +58,8 @@ ParserObjectiveCRudesheimTest >> testPointerToStructIsSkipped [
 		equals:	5.
 
 	self
-		assert:	types last class
-		equals:	bridge IntegerType.
+		assert:	types last
+		equals:	TFBasicType sint64.
 ]
 
 { #category : 'tests' }
@@ -84,8 +80,8 @@ ParserObjectiveCRudesheimTest >> testQualifierAndClassNameAreSkipped [
 		equals:	4.
 
 	self
-		assert:	types last class
-		equals:	bridge PointerType.
+		assert:	types last
+		equals:	bridge Type string.
 ]
 
 { #category : 'tests' }
@@ -119,19 +115,12 @@ ParserObjectiveCRudesheimTest >> testVoidReturnWithObjectArgument [
 			parse:	'v24@0:8@16'.
 
 	self
-		assert:
-		(
-			types
-				collect:
-				[ :each |
-					each class.
-				]
-		) asArray
+		assert:	types asArray
 		equals:
 		{
-			bridge VoidType.
-			bridge ObjectType.
-			bridge SelectorType.
-			bridge ObjectType
+			TFBasicType void.
+			bridge Type object.
+			bridge Type selector.
+			bridge Type object
 		}.
 ]

@@ -94,15 +94,8 @@ SignatureObjectiveCRudesheim >> defaultFunction [
 	^ TFExternalFunction
 		name:	'objc_msgSend'
 		moduleName:	Rudesheim ObjectiveC Library uniqueInstance macLibraryName
-		parameterTypes:
-		(
-			self parameterTypes
-				collect:
-				[ :each |
-					each basicType.
-				]
-		)
-		returnType:	self returnType basicType.
+		parameterTypes:	self parameterTypes
+		returnType:	self returnType.
 ]
 
 { #category : 'function' }
@@ -128,7 +121,7 @@ index: anIndexInteger [
 	^
 	[
 		aTypeTypeObjectiveCRudesheim
-			marshal:	aValueObject.
+			marshallToPrimitive:	aValueObject.
 	]
 		on:	Rudesheim ObjectiveC MarshalError
 		do:
@@ -185,7 +178,7 @@ SignatureObjectiveCRudesheim >> release: aMarshalledArray [
 		do:
 		[ :type :raw |
 			type
-				release:	raw.
+				freeValueIfNeeded:	raw.
 		].
 ]
 
@@ -232,15 +225,34 @@ arguments: anArgumentsArray [
 
 	raw :=
 	[
-		TFSameThreadRunner uniqueInstance
-			invokeFunction:	self function
-			withArguments:
-			{
-				self receiverType
-					marshal:	aReceiverObject.
-				self commandType
-					marshal:	self selector
-			} , marshalled.
+		[
+			TFSameThreadRunner uniqueInstance
+				invokeFunction:	self function
+				withArguments:
+				{
+					self receiverType
+						marshallToPrimitive:	aReceiverObject.
+					self commandType
+						marshallToPrimitive:	self selector
+				} , marshalled.
+		]
+			on:	PrimitiveFailed
+			do:
+			[ :error |
+				(
+					Rudesheim ObjectiveC ArgumentsRejectedError
+						selector:	self selector
+						arguments:	anArgumentsArray
+						typeNames:
+						(
+							self argumentTypes
+								collect:
+								[ :each |
+									each typeName.
+								]
+						)
+				) signal.
+			].
 	]
 		ensure:
 		[
@@ -248,9 +260,24 @@ arguments: anArgumentsArray [
 				release:	marshalled.
 		].
 
-	^ self returnType
-		unmarshal:	raw
-		receiver:	aReceiverObject.
+	self returnType isVoid
+		ifTrue:
+		[
+			^ aReceiverObject.
+		].
+
+	^
+	[
+		self returnType
+			marshallFromPrimitive:	raw.
+	]
+		on:	Rudesheim ObjectiveC NilReturnError
+		do:
+		[ :error |
+			error
+				selector:	self selector;
+				pass.
+		].
 ]
 
 { #category : 'accessing' }

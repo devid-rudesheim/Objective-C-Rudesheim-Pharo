@@ -14,7 +14,7 @@ ClassObjectiveCRudesheim class >> fromAddress: aClassAddressExternalAddress [
 	aClassAddressExternalAddress isNull
 		ifTrue:
 		[
-			^ nil.
+			^ Rudesheim ObjectiveC NilReturnError new signal.
 		].
 
 	^ self
@@ -56,12 +56,6 @@ ClassObjectiveCRudesheim >> interface [
 { #category : 'accessing' }
 ClassObjectiveCRudesheim >> interface: anInterfaceObjectObjectiveCRudesheim [
 	interface := anInterfaceObjectObjectiveCRudesheim.
-]
-
-{ #category : 'sending' }
-ClassObjectiveCRudesheim >> marshalForTypeObjectiveC: aTypeTypeObjectiveCRudesheim [
-	^ aTypeTypeObjectiveCRudesheim
-		marshalAddress:	self address.
 ]
 
 { #category : 'printing' }

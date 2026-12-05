@@ -7,6 +7,11 @@ Class {
 }
 
 { #category : 'namespace' }
+ObjectiveCRudesheim class >> ArgumentsRejectedError [
+	^ ArgumentsRejectedErrorObjectiveCRudesheim.
+]
+
+{ #category : 'namespace' }
 ObjectiveCRudesheim class >> ArityError [
 	^ ArityErrorObjectiveCRudesheim.
 ]
@@ -27,18 +32,13 @@ ObjectiveCRudesheim class >> ClassType [
 ]
 
 { #category : 'namespace' }
+ObjectiveCRudesheim class >> DerivedType [
+	^ DerivedTypeObjectiveCRudesheim.
+]
+
+{ #category : 'namespace' }
 ObjectiveCRudesheim class >> Error [
 	^ ErrorObjectiveCRudesheim.
-]
-
-{ #category : 'namespace' }
-ObjectiveCRudesheim class >> FloatingPointType [
-	^ FloatingPointTypeObjectiveCRudesheim.
-]
-
-{ #category : 'namespace' }
-ObjectiveCRudesheim class >> IntegerType [
-	^ IntegerTypeObjectiveCRudesheim.
 ]
 
 { #category : 'namespace' }
@@ -49,6 +49,11 @@ ObjectiveCRudesheim class >> Library [
 { #category : 'namespace' }
 ObjectiveCRudesheim class >> MarshalError [
 	^ MarshalErrorObjectiveCRudesheim.
+]
+
+{ #category : 'namespace' }
+ObjectiveCRudesheim class >> NilReturnError [
+	^ NilReturnErrorObjectiveCRudesheim.
 ]
 
 { #category : 'namespace' }
@@ -82,6 +87,11 @@ ObjectiveCRudesheim class >> Signature [
 ]
 
 { #category : 'namespace' }
+ObjectiveCRudesheim class >> StringType [
+	^ StringTypeObjectiveCRudesheim.
+]
+
+{ #category : 'namespace' }
 ObjectiveCRudesheim class >> Type [
 	^ TypeObjectiveCRudesheim.
 ]
@@ -99,9 +109,4 @@ ObjectiveCRudesheim class >> UnknownSelectorError [
 { #category : 'namespace' }
 ObjectiveCRudesheim class >> UnsupportedTypeError [
 	^ UnsupportedTypeErrorObjectiveCRudesheim.
-]
-
-{ #category : 'namespace' }
-ObjectiveCRudesheim class >> VoidType [
-	^ VoidTypeObjectiveCRudesheim.
 ]

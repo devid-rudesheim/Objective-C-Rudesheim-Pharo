@@ -38,7 +38,7 @@ ParserObjectiveCRudesheim >> nextType [
 
 	type :=
 		Rudesheim ObjectiveC Type
-			fromEncodingCharacter:	character.
+			typeForEncoding:	character.
 
 	self
 		skipSuffixOf:	character.

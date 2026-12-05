@@ -1,29 +1,45 @@
 Class {
 	#name : 'BooleanTypeObjectiveCRudesheim',
-	#superclass : 'TypeObjectiveCRudesheim',
+	#superclass : 'DerivedTypeObjectiveCRudesheim',
 	#category : 'Rudesheim-Objective-C-Private-Type',
 	#package : 'Rudesheim-Objective-C-Private',
 	#tag : 'Type'
 }
 
-{ #category : 'instance creation' }
-BooleanTypeObjectiveCRudesheim class >> definitions [
+{ #category : 'accessing' }
+BooleanTypeObjectiveCRudesheim class >> basicType [
+	^ TFBasicType uint8.
+]
+
+{ #category : 'definitions' }
+BooleanTypeObjectiveCRudesheim class >> encodingCharacters [
 	^
 	{
-		{
-			$B.
-			#uint8
-		}
+		$B
 	}.
 ]
 
-{ #category : 'marshalling' }
-BooleanTypeObjectiveCRudesheim >> marshalBoolean: aBooleanBoolean [
-	^ aBooleanBoolean asBit.
+{ #category : 'unmarshalling' }
+BooleanTypeObjectiveCRudesheim class >> marshallFromPrimitive: aRawObject [
+	^ aRawObject ~= 0.
 ]
 
-{ #category : 'unmarshalling' }
-BooleanTypeObjectiveCRudesheim >> unmarshal: aRawObject
-receiver: aReceiverObject [
-	^ aRawObject ~= 0.
+{ #category : 'marshalling' }
+BooleanTypeObjectiveCRudesheim class >> marshallToPrimitive: aValueObject [
+	(
+		aValueObject
+			isKindOf:	Boolean
+	)
+		ifTrue:
+		[
+			^ aValueObject asBit.
+		].
+
+	^ self
+		signalMarshalErrorFor:	aValueObject.
+]
+
+{ #category : 'accessing' }
+BooleanTypeObjectiveCRudesheim class >> typeName [
+	^ 'boolean'.
 ]
