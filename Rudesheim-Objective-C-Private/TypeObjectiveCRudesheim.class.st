@@ -59,7 +59,7 @@ TypeObjectiveCRudesheim class >> fromEncodingCharacter: anEncodingCharacter [
 		ifNone:
 		[
 			(
-				UnsupportedTypeErrorObjectiveCRudesheim
+				Rudesheim ObjectiveC UnsupportedTypeError
 					encoding:	anEncodingCharacter
 			) signal.
 		].
@@ -149,7 +149,7 @@ TypeObjectiveCRudesheim >> marshalString: aStringString [
 TypeObjectiveCRudesheim >> marshalUnsupported: aValueObject [
 	^
 	(
-		MarshalErrorObjectiveCRudesheim
+		Rudesheim ObjectiveC MarshalError
 			type:	self
 			badValue:	aValueObject
 	) signal.

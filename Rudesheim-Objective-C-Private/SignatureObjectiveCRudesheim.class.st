@@ -23,7 +23,7 @@ encoding: anEncodingString [
 	|
 
 	types :=
-		ParserObjectiveCRudesheim
+		Rudesheim ObjectiveC Parser
 			parse:	anEncodingString.
 
 	^ self new
@@ -72,7 +72,7 @@ SignatureObjectiveCRudesheim >> checkArity: anArgumentsArray [
 
 	^
 	(
-		ArityErrorObjectiveCRudesheim
+		Rudesheim ObjectiveC ArityError
 			selector:	self selector
 			expected:	self arity
 			actual:	anArgumentsArray size
@@ -93,7 +93,7 @@ SignatureObjectiveCRudesheim >> commandType: aCommandTypeTypeObjectiveCRudesheim
 SignatureObjectiveCRudesheim >> defaultFunction [
 	^ TFExternalFunction
 		name:	'objc_msgSend'
-		moduleName:	LibraryObjectiveCRudesheim uniqueInstance macLibraryName
+		moduleName:	Rudesheim ObjectiveC Library uniqueInstance macLibraryName
 		parameterTypes:
 		(
 			self parameterTypes
@@ -130,7 +130,7 @@ index: anIndexInteger [
 		aTypeTypeObjectiveCRudesheim
 			marshal:	aValueObject.
 	]
-		on:	MarshalErrorObjectiveCRudesheim
+		on:	Rudesheim ObjectiveC MarshalError
 		do:
 		[ :error |
 			error

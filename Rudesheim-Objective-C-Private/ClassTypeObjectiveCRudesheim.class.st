@@ -20,6 +20,6 @@ ClassTypeObjectiveCRudesheim class >> definitions [
 { #category : 'unmarshalling' }
 ClassTypeObjectiveCRudesheim >> unmarshal: aRawObject
 receiver: aReceiverObject [
-	^ ClassObjectiveCRudesheim
+	^ Rudesheim ObjectiveC Class
 		fromAddress:	aRawObject.
 ]

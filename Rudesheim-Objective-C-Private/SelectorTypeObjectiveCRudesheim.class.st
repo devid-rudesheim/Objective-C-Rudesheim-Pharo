@@ -24,6 +24,6 @@ SelectorTypeObjectiveCRudesheim >> marshalAddress: anAddressExternalAddress [
 
 { #category : 'marshalling' }
 SelectorTypeObjectiveCRudesheim >> marshalString: aStringString [
-	^ LibraryObjectiveCRudesheim uniqueInstance
+	^ Rudesheim ObjectiveC Library uniqueInstance
 		registerSelector:	aStringString asString.
 ]

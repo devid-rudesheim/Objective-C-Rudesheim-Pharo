@@ -7,28 +7,37 @@ Class {
 
 { #category : 'tests' }
 ParserObjectiveCRudesheimTest >> testBlockIsUnsupported [
+	|
+		bridge
+	|
+
+	bridge := Rudesheim ObjectiveC.
+
 	self
 		should:
 		[
-			ParserObjectiveCRudesheim
+			bridge Parser
 				parse:	'v24@0:8@?16'.
 		]
-		raise:	UnsupportedTypeErrorObjectiveCRudesheim.
+		raise:	bridge UnsupportedTypeError.
 ]
 
 { #category : 'tests' }
 ParserObjectiveCRudesheimTest >> testDoubleArgument [
 	|
+		bridge
 		types
 	|
 
+	bridge := Rudesheim ObjectiveC.
+
 	types :=
-		ParserObjectiveCRudesheim
+		bridge Parser
 			parse:	'v24@0:8d16'.
 
 	self
 		assert:	types last class
-		equals:	FloatingPointTypeObjectiveCRudesheim.
+		equals:	bridge FloatingPointType.
 
 	self
 		assert:	types last encoding
@@ -38,11 +47,14 @@ ParserObjectiveCRudesheimTest >> testDoubleArgument [
 { #category : 'tests' }
 ParserObjectiveCRudesheimTest >> testPointerToStructIsSkipped [
 	|
+		bridge
 		types
 	|
 
+	bridge := Rudesheim ObjectiveC.
+
 	types :=
-		ParserObjectiveCRudesheim
+		bridge Parser
 			parse:	'v32@0:8^{CGRect={CGPoint=dd}{CGSize=dd}}16q24'.
 
 	self
@@ -51,17 +63,20 @@ ParserObjectiveCRudesheimTest >> testPointerToStructIsSkipped [
 
 	self
 		assert:	types last class
-		equals:	IntegerTypeObjectiveCRudesheim.
+		equals:	bridge IntegerType.
 ]
 
 { #category : 'tests' }
 ParserObjectiveCRudesheimTest >> testQualifierAndClassNameAreSkipped [
 	|
+		bridge
 		types
 	|
 
+	bridge := Rudesheim ObjectiveC.
+
 	types :=
-		ParserObjectiveCRudesheim
+		bridge Parser
 			parse:	'@"NSString"24@0:8r*16'.
 
 	self
@@ -70,28 +85,37 @@ ParserObjectiveCRudesheimTest >> testQualifierAndClassNameAreSkipped [
 
 	self
 		assert:	types last class
-		equals:	PointerTypeObjectiveCRudesheim.
+		equals:	bridge PointerType.
 ]
 
 { #category : 'tests' }
 ParserObjectiveCRudesheimTest >> testStructIsUnsupported [
+	|
+		bridge
+	|
+
+	bridge := Rudesheim ObjectiveC.
+
 	self
 		should:
 		[
-			ParserObjectiveCRudesheim
+			bridge Parser
 				parse:	'{CGRect={CGPoint=dd}{CGSize=dd}}16@0:8'.
 		]
-		raise:	UnsupportedTypeErrorObjectiveCRudesheim.
+		raise:	bridge UnsupportedTypeError.
 ]
 
 { #category : 'tests' }
 ParserObjectiveCRudesheimTest >> testVoidReturnWithObjectArgument [
 	|
+		bridge
 		types
 	|
 
+	bridge := Rudesheim ObjectiveC.
+
 	types :=
-		ParserObjectiveCRudesheim
+		bridge Parser
 			parse:	'v24@0:8@16'.
 
 	self
@@ -105,9 +129,9 @@ ParserObjectiveCRudesheimTest >> testVoidReturnWithObjectArgument [
 		) asArray
 		equals:
 		{
-			VoidTypeObjectiveCRudesheim.
-			ObjectTypeObjectiveCRudesheim.
-			SelectorTypeObjectiveCRudesheim.
-			ObjectTypeObjectiveCRudesheim
+			bridge VoidType.
+			bridge ObjectType.
+			bridge SelectorType.
+			bridge ObjectType
 		}.
 ]

@@ -36,7 +36,7 @@ ObjectTypeObjectiveCRudesheim >> marshalObject: anObjectObjectObjectiveCRudeshei
 ObjectTypeObjectiveCRudesheim >> marshalString: aStringString [
 	^
 	(
-		ObjectObjectiveCRudesheim
+		Rudesheim ObjectiveC Object
 			stringFrom:	aStringString
 	) address.
 ]
@@ -44,6 +44,6 @@ ObjectTypeObjectiveCRudesheim >> marshalString: aStringString [
 { #category : 'unmarshalling' }
 ObjectTypeObjectiveCRudesheim >> unmarshal: aRawObject
 receiver: aReceiverObject [
-	^ ObjectObjectiveCRudesheim
+	^ Rudesheim ObjectiveC Object
 		fromAddress:	aRawObject.
 ]

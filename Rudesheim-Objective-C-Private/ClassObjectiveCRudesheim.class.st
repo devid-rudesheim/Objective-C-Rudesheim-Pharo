@@ -20,7 +20,7 @@ ClassObjectiveCRudesheim class >> fromAddress: aClassAddressExternalAddress [
 	^ self
 		named:
 		(
-			LibraryObjectiveCRudesheim uniqueInstance
+			Rudesheim ObjectiveC Library uniqueInstance
 				nameOfClass:	aClassAddressExternalAddress
 		).
 ]
@@ -30,7 +30,7 @@ ClassObjectiveCRudesheim class >> named: anObjectiveCClassNameString [
 	^ self new
 		interface:
 		(
-			ObjectObjectiveCRudesheim
+			Rudesheim ObjectiveC Object
 				interfaceNamed:	anObjectiveCClassNameString
 		);
 		yourself.
