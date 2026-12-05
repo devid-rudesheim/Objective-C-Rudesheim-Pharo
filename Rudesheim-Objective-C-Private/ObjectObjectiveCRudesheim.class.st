@@ -279,7 +279,23 @@ ObjectObjectiveCRudesheim class >> newInterfaceNamed: anObjectiveCClassNameStrin
 			) signal.
 		].
 
-	interface := ( ( self parentInterfaceOf: ( library superclassOf: classAddress ) ) << ( self interfaceNameFor: anObjectiveCClassNameString ) )    package: 'Rudesheim-Objective-C-Generated';    install.
+	interface :=
+	(
+		(
+			self
+				parentInterfaceOf:
+				(
+					library
+						superclassOf:	classAddress
+				)
+		) <<
+		(
+			self
+				interfaceNameFor:	anObjectiveCClassNameString
+		)
+	)
+		package:	'Rudesheim-Objective-C-Generated';
+		install.
 
 	interface
 		objectiveCClassName:	anObjectiveCClassNameString.
