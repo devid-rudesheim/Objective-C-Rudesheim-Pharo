@@ -17,7 +17,7 @@ crashing the VM.
 ```smalltalk
 Metacello new
 	baseline: 'RudesheimObjectiveC';
-	repository: 'github://devid-rudesheim/Objective-C-Rudesheim-Pharo:develop';
+	repository: 'github://devid-rudesheim/Objective-C-Rudesheim-Pharo:main';
 	load
 ```
 
