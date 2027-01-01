@@ -25,7 +25,7 @@ UnknownSelectorErrorObjectiveCRudesheim >> className [
 
 { #category : 'accessing' }
 UnknownSelectorErrorObjectiveCRudesheim >> className: aClassNameString [
-	className := aClassNameString.
+	className := aClassNameString assertNotNilRudesheim.
 ]
 
 { #category : 'accessing' }

@@ -31,7 +31,7 @@ ArgumentsRejectedErrorObjectiveCRudesheim >> arguments [
 
 { #category : 'accessing' }
 ArgumentsRejectedErrorObjectiveCRudesheim >> arguments: anArgumentsArray [
-	arguments := anArgumentsArray.
+	arguments := anArgumentsArray assertNotNilRudesheim.
 ]
 
 { #category : 'accessing' }
@@ -46,5 +46,5 @@ ArgumentsRejectedErrorObjectiveCRudesheim >> typeNames [
 
 { #category : 'accessing' }
 ArgumentsRejectedErrorObjectiveCRudesheim >> typeNames: aTypeNamesArray [
-	typeNames := aTypeNamesArray.
+	typeNames := aTypeNamesArray assertNotNilRudesheim.
 ]

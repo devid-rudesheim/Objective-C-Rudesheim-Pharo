@@ -32,6 +32,27 @@ TypeObjectiveCRudesheimTest >> testBooleanAcceptsOnlyBoolean [
 ]
 
 { #category : 'tests' }
+TypeObjectiveCRudesheimTest >> testBooleanReportsNilAsMarshalError [
+	self
+		should:
+		[
+			Rudesheim ObjectiveC Type boolean
+				marshallToPrimitive:	nil.
+		]
+		raise:	Rudesheim ObjectiveC Error Marshal.
+]
+
+{ #category : 'tests' }
+TypeObjectiveCRudesheimTest >> testNewIsNotImplemented [
+	self
+		should:
+		[
+			Rudesheim ObjectiveC Type new.
+		]
+		raise:	ShouldNotImplement.
+]
+
+{ #category : 'tests' }
 TypeObjectiveCRudesheimTest >> testNumericEncodingsAreBasicTypes [
 	|
 		bridge

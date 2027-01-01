@@ -23,7 +23,7 @@ UnsupportedTypeErrorObjectiveCRudesheim >> encoding [
 
 { #category : 'accessing' }
 UnsupportedTypeErrorObjectiveCRudesheim >> encoding: anEncodingCharacter [
-	encoding := anEncodingCharacter.
+	encoding := anEncodingCharacter assertNotNilRudesheim.
 ]
 
 { #category : 'accessing' }

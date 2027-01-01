@@ -109,7 +109,7 @@ DerivedTypeObjectiveCRudesheim class >> uniqueInstance [
 	^ uniqueInstance
 		ifNil:
 		[
-			uniqueInstance := self defaultUniqueInstance.
+			uniqueInstance := self defaultUniqueInstance assertNotNilRudesheim.
 		].
 ]
 

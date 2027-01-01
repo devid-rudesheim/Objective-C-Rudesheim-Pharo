@@ -55,7 +55,7 @@ ClassObjectiveCRudesheim >> interface [
 
 { #category : 'accessing' }
 ClassObjectiveCRudesheim >> interface: anInterfaceObjectObjectiveCRudesheim [
-	interface := anInterfaceObjectObjectiveCRudesheim.
+	interface := anInterfaceObjectObjectiveCRudesheim assertNotNilRudesheim.
 ]
 
 { #category : 'printing' }

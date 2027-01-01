@@ -42,6 +42,17 @@ ParserObjectiveCRudesheimTest >> testDoubleArgument [
 ]
 
 { #category : 'tests' }
+ParserObjectiveCRudesheimTest >> testNilStreamIsRejected [
+	self
+		should:
+		[
+			Rudesheim ObjectiveC Parser new
+				stream:	nil.
+		]
+		raise:	Rudesheim ShouldNotNil.
+]
+
+{ #category : 'tests' }
 ParserObjectiveCRudesheimTest >> testPointerToStructIsSkipped [
 	|
 		bridge

@@ -1,6 +1,8 @@
 Class {
 	#name : 'ObjectObjectiveCRudesheim',
 	#superclass : 'Object',
+	#traits : 'TShouldntNewRudesheim',
+	#classTraits : 'TShouldntNewRudesheim classTrait',
 	#instVars : [
 		'address'
 	],
@@ -43,7 +45,7 @@ ObjectObjectiveCRudesheim class >> classSignatures [
 	^ classSignatures
 		ifNil:
 		[
-			classSignatures := self defaultClassSignatures.
+			classSignatures := self defaultClassSignatures assertNotNilRudesheim.
 		].
 ]
 
@@ -107,7 +109,7 @@ ObjectObjectiveCRudesheim class >> instanceSignatures [
 	^ instanceSignatures
 		ifNil:
 		[
-			instanceSignatures := self defaultInstanceSignatures.
+			instanceSignatures := self defaultInstanceSignatures assertNotNilRudesheim.
 		].
 ]
 
@@ -314,13 +316,13 @@ ObjectObjectiveCRudesheim class >> objectiveCClassName [
 	^ objectiveCClassName
 		ifNil:
 		[
-			objectiveCClassName := self defaultObjectiveCClassName.
+			objectiveCClassName := self defaultObjectiveCClassName assertNotNilRudesheim.
 		].
 ]
 
 { #category : 'accessing' }
 ObjectObjectiveCRudesheim class >> objectiveCClassName: anObjectiveCClassNameString [
-	objectiveCClassName := anObjectiveCClassNameString.
+	objectiveCClassName := anObjectiveCClassNameString assertNotNilRudesheim.
 ]
 
 { #category : 'interfaces' }
@@ -391,7 +393,7 @@ ObjectObjectiveCRudesheim >> address [
 
 { #category : 'accessing' }
 ObjectObjectiveCRudesheim >> address: anAddressExternalAddress [
-	address := anAddressExternalAddress.
+	address := anAddressExternalAddress assertNotNilRudesheim.
 ]
 
 { #category : 'reflective operations' }

@@ -54,7 +54,7 @@ SignatureObjectiveCRudesheim >> argumentTypes [
 
 { #category : 'accessing' }
 SignatureObjectiveCRudesheim >> argumentTypes: anArgumentTypesArray [
-	argumentTypes := anArgumentTypesArray.
+	argumentTypes := anArgumentTypesArray assertNotNilRudesheim.
 ]
 
 { #category : 'accessing' }
@@ -86,7 +86,7 @@ SignatureObjectiveCRudesheim >> commandType [
 
 { #category : 'accessing' }
 SignatureObjectiveCRudesheim >> commandType: aCommandTypeTypeObjectiveCRudesheim [
-	commandType := aCommandTypeTypeObjectiveCRudesheim.
+	commandType := aCommandTypeTypeObjectiveCRudesheim assertNotNilRudesheim.
 ]
 
 { #category : 'function' }
@@ -111,7 +111,7 @@ SignatureObjectiveCRudesheim >> function [
 
 { #category : 'accessing' }
 SignatureObjectiveCRudesheim >> function: aFunctionTFExternalFunction [
-	function := aFunctionTFExternalFunction.
+	function := aFunctionTFExternalFunction assertNotNilRudesheim.
 ]
 
 { #category : 'sending' }
@@ -168,7 +168,7 @@ SignatureObjectiveCRudesheim >> receiverType [
 
 { #category : 'accessing' }
 SignatureObjectiveCRudesheim >> receiverType: aReceiverTypeTypeObjectiveCRudesheim [
-	receiverType := aReceiverTypeTypeObjectiveCRudesheim.
+	receiverType := aReceiverTypeTypeObjectiveCRudesheim assertNotNilRudesheim.
 ]
 
 { #category : 'sending' }
@@ -198,7 +198,7 @@ SignatureObjectiveCRudesheim >> returnType [
 
 { #category : 'accessing' }
 SignatureObjectiveCRudesheim >> returnType: aReturnTypeTypeObjectiveCRudesheim [
-	returnType := aReturnTypeTypeObjectiveCRudesheim.
+	returnType := aReturnTypeTypeObjectiveCRudesheim assertNotNilRudesheim.
 ]
 
 { #category : 'accessing' }
@@ -208,7 +208,7 @@ SignatureObjectiveCRudesheim >> selector [
 
 { #category : 'accessing' }
 SignatureObjectiveCRudesheim >> selector: aSelectorSymbol [
-	selector := aSelectorSymbol.
+	selector := aSelectorSymbol assertNotNilRudesheim.
 ]
 
 { #category : 'sending' }
@@ -287,5 +287,5 @@ SignatureObjectiveCRudesheim >> session [
 
 { #category : 'accessing' }
 SignatureObjectiveCRudesheim >> session: aSessionObject [
-	session := aSessionObject.
+	session := aSessionObject assertNotNilRudesheim.
 ]

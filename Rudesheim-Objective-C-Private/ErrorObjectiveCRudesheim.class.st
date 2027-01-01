@@ -4,6 +4,8 @@ Namespace of the errors signalled by Rudesheim ObjectiveC, reached as Rudesheim 
 Class {
 	#name : 'ErrorObjectiveCRudesheim',
 	#superclass : 'Object',
+	#traits : 'TShouldntNewRudesheim',
+	#classTraits : 'TShouldntNewRudesheim classTrait',
 	#category : 'Rudesheim-Objective-C-Private-Error',
 	#package : 'Rudesheim-Objective-C-Private',
 	#tag : 'Error'

@@ -1,6 +1,8 @@
 Class {
 	#name : 'ObjectiveCRudesheim',
 	#superclass : 'Object',
+	#traits : 'TShouldntNewRudesheim',
+	#classTraits : 'TShouldntNewRudesheim classTrait',
 	#category : 'Rudesheim-Objective-C-Namespace',
 	#package : 'Rudesheim-Objective-C',
 	#tag : 'Namespace'

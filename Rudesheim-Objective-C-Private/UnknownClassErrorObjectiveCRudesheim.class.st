@@ -23,7 +23,7 @@ UnknownClassErrorObjectiveCRudesheim >> className [
 
 { #category : 'accessing' }
 UnknownClassErrorObjectiveCRudesheim >> className: aClassNameString [
-	className := aClassNameString.
+	className := aClassNameString assertNotNilRudesheim.
 ]
 
 { #category : 'accessing' }
