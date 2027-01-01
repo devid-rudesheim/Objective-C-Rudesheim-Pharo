@@ -14,7 +14,7 @@ ClassObjectiveCRudesheim class >> fromAddress: aClassAddressExternalAddress [
 	aClassAddressExternalAddress isNull
 		ifTrue:
 		[
-			^ Rudesheim ObjectiveC NilReturnError new signal.
+			^ Rudesheim ObjectiveC Error NilReturn signal.
 		].
 
 	^ self
@@ -41,7 +41,7 @@ ClassObjectiveCRudesheim >> address [
 	^ self interface objectiveCClass.
 ]
 
-{ #category : 'sending' }
+{ #category : 'reflective operations' }
 ClassObjectiveCRudesheim >> doesNotUnderstand: aMessageMessage [
 	^ self
 		sendObjectiveCSelector:	aMessageMessage selector

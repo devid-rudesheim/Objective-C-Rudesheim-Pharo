@@ -7,16 +7,6 @@ Class {
 }
 
 { #category : 'namespace' }
-ObjectiveCRudesheim class >> ArgumentsRejectedError [
-	^ ArgumentsRejectedErrorObjectiveCRudesheim.
-]
-
-{ #category : 'namespace' }
-ObjectiveCRudesheim class >> ArityError [
-	^ ArityErrorObjectiveCRudesheim.
-]
-
-{ #category : 'namespace' }
 ObjectiveCRudesheim class >> BooleanType [
 	^ BooleanTypeObjectiveCRudesheim.
 ]
@@ -44,16 +34,6 @@ ObjectiveCRudesheim class >> Error [
 { #category : 'namespace' }
 ObjectiveCRudesheim class >> Library [
 	^ LibraryObjectiveCRudesheim.
-]
-
-{ #category : 'namespace' }
-ObjectiveCRudesheim class >> MarshalError [
-	^ MarshalErrorObjectiveCRudesheim.
-]
-
-{ #category : 'namespace' }
-ObjectiveCRudesheim class >> NilReturnError [
-	^ NilReturnErrorObjectiveCRudesheim.
 ]
 
 { #category : 'namespace' }
@@ -94,19 +74,4 @@ ObjectiveCRudesheim class >> StringType [
 { #category : 'namespace' }
 ObjectiveCRudesheim class >> Type [
 	^ TypeObjectiveCRudesheim.
-]
-
-{ #category : 'namespace' }
-ObjectiveCRudesheim class >> UnknownClassError [
-	^ UnknownClassErrorObjectiveCRudesheim.
-]
-
-{ #category : 'namespace' }
-ObjectiveCRudesheim class >> UnknownSelectorError [
-	^ UnknownSelectorErrorObjectiveCRudesheim.
-]
-
-{ #category : 'namespace' }
-ObjectiveCRudesheim class >> UnsupportedTypeError [
-	^ UnsupportedTypeErrorObjectiveCRudesheim.
 ]

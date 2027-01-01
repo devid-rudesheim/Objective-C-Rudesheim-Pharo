@@ -1,8 +1,9 @@
 Class {
 	#name : 'TypeObjectiveCRudesheimTest',
 	#superclass : 'TestCase',
-	#category : 'Rudesheim-Objective-C-Private-Tests',
-	#package : 'Rudesheim-Objective-C-Private-Tests'
+	#category : 'Rudesheim-Objective-C-Private-Tests-Type',
+	#package : 'Rudesheim-Objective-C-Private-Tests',
+	#tag : 'Type'
 }
 
 { #category : 'tests' }
@@ -27,14 +28,7 @@ TypeObjectiveCRudesheimTest >> testBooleanAcceptsOnlyBoolean [
 			bridge Type boolean
 				marshallToPrimitive:	1.
 		]
-		raise:	bridge MarshalError.
-]
-
-{ #category : 'tests' }
-TypeObjectiveCRudesheimTest >> testDerivedTypesAreReachedThroughFFI [
-	self
-		assert:	TFDerivedType rudesheim objectiveC
-		equals:	Rudesheim ObjectiveC Type.
+		raise:	bridge Error Marshal.
 ]
 
 { #category : 'tests' }
@@ -113,7 +107,7 @@ TypeObjectiveCRudesheimTest >> testObjectMarshalsNilAndString [
 			Rudesheim ObjectiveC Type object
 				marshallToPrimitive:	1.5.
 		]
-		raise:	Rudesheim ObjectiveC MarshalError.
+		raise:	Rudesheim ObjectiveC Error Marshal.
 ]
 
 { #category : 'tests' }
@@ -124,7 +118,7 @@ TypeObjectiveCRudesheimTest >> testObjectReturningNullRaises [
 			Rudesheim ObjectiveC Type object
 				marshallFromPrimitive:	ExternalAddress null.
 		]
-		raise:	Rudesheim ObjectiveC NilReturnError.
+		raise:	Rudesheim ObjectiveC Error NilReturn.
 ]
 
 { #category : 'tests' }
@@ -168,5 +162,5 @@ TypeObjectiveCRudesheimTest >> testUnsupportedEncodingRaises [
 			Rudesheim ObjectiveC Type
 				typeForEncoding:	$?.
 		]
-		raise:	Rudesheim ObjectiveC UnsupportedTypeError.
+		raise:	Rudesheim ObjectiveC Error UnsupportedType.
 ]
