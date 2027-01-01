@@ -49,22 +49,22 @@ ObjectObjectiveCRudesheim class >> classSignatures [
 		].
 ]
 
-{ #category : 'accessing' }
+{ #category : 'defaults' }
 ObjectObjectiveCRudesheim class >> defaultClassSignatures [
 	^ Dictionary new.
 ]
 
-{ #category : 'accessing' }
+{ #category : 'defaults' }
 ObjectObjectiveCRudesheim class >> defaultInstanceSignatures [
 	^ Dictionary new.
 ]
 
-{ #category : 'accessing' }
+{ #category : 'defaults' }
 ObjectObjectiveCRudesheim class >> defaultObjectiveCClassName [
 	^ 'NSObject'.
 ]
 
-{ #category : 'interfaces' }
+{ #category : 'instance creation' }
 ObjectObjectiveCRudesheim class >> fromAddress: anAddressExternalAddress [
 	anAddressExternalAddress isNull
 		ifTrue:
@@ -296,6 +296,7 @@ ObjectObjectiveCRudesheim class >> newInterfaceNamed: anObjectiveCClassNameStrin
 				interfaceNameFor:	anObjectiveCClassNameString
 		)
 	)
+		tag:	'Generated';
 		package:	'Rudesheim-Objective-C-Generated';
 		install.
 
@@ -376,7 +377,7 @@ method: aMethodAddress [
 		).
 ]
 
-{ #category : 'interfaces' }
+{ #category : 'instance creation' }
 ObjectObjectiveCRudesheim class >> stringFrom: aStringString [
 	^
 	(

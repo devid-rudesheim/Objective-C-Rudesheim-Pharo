@@ -58,7 +58,7 @@ DerivedTypeObjectiveCRudesheim class >> basicType [
 	^ self subclassResponsibility.
 ]
 
-{ #category : 'accessing' }
+{ #category : 'defaults' }
 DerivedTypeObjectiveCRudesheim class >> defaultUniqueInstance [
 	^ self new.
 ]
@@ -74,7 +74,7 @@ DerivedTypeObjectiveCRudesheim class >> encodingCharacters [
 	^ self subclassResponsibility.
 ]
 
-{ #category : 'releasing' }
+{ #category : 'freeing' }
 DerivedTypeObjectiveCRudesheim class >> freeValueIfNeeded: aRawObject [
 	^ self.
 ]

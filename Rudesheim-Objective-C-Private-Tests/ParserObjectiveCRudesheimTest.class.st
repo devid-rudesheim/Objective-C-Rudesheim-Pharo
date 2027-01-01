@@ -1,9 +1,9 @@
 Class {
 	#name : 'ParserObjectiveCRudesheimTest',
 	#superclass : 'TestCase',
-	#category : 'Rudesheim-Objective-C-Private-Tests-Parser',
+	#category : 'Rudesheim-Objective-C-Private-Tests-Signature',
 	#package : 'Rudesheim-Objective-C-Private-Tests',
-	#tag : 'Parser'
+	#tag : 'Signature'
 }
 
 { #category : 'tests' }

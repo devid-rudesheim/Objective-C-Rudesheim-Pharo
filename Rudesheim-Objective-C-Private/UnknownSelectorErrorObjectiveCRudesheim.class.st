@@ -18,7 +18,7 @@ className: aClassNameString [
 		yourself.
 ]
 
-{ #category : 'introspection' }
+{ #category : 'accessing' }
 UnknownSelectorErrorObjectiveCRudesheim >> className [
 	^ className.
 ]

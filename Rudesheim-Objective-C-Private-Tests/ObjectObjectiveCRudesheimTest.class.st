@@ -65,6 +65,17 @@ ObjectObjectiveCRudesheimTest >> testDoubleRoundTrip [
 ]
 
 { #category : 'tests' }
+ObjectObjectiveCRudesheimTest >> testGeneratedInterfaceIsClassified [
+	self
+		assert:
+		(
+			Rudesheim ObjectiveC Object
+				interfaceNamed:	'NSNumber'
+		) packageTag name
+		equals:	#Generated.
+]
+
+{ #category : 'tests' }
 ObjectObjectiveCRudesheimTest >> testGeneratedMethodIsInstalled [
 	|
 		number

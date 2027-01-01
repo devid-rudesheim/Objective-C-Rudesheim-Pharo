@@ -16,7 +16,7 @@ UnknownClassErrorObjectiveCRudesheim class >> className: aClassNameString [
 		yourself.
 ]
 
-{ #category : 'introspection' }
+{ #category : 'accessing' }
 UnknownClassErrorObjectiveCRudesheim >> className [
 	^ className.
 ]

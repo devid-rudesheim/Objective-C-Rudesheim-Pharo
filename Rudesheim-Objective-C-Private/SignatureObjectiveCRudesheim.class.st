@@ -89,7 +89,7 @@ SignatureObjectiveCRudesheim >> commandType: aCommandTypeTypeObjectiveCRudesheim
 	commandType := aCommandTypeTypeObjectiveCRudesheim assertNotNilRudesheim.
 ]
 
-{ #category : 'function' }
+{ #category : 'defaults' }
 SignatureObjectiveCRudesheim >> defaultFunction [
 	^ TFExternalFunction
 		name:	'objc_msgSend'
@@ -98,7 +98,7 @@ SignatureObjectiveCRudesheim >> defaultFunction [
 		returnType:	self returnType.
 ]
 
-{ #category : 'function' }
+{ #category : 'accessing' }
 SignatureObjectiveCRudesheim >> function [
 	self session == Smalltalk session
 		ifFalse:
