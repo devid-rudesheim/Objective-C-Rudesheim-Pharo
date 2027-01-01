@@ -1,6 +1,6 @@
 Class {
 	#name : 'MarshalErrorObjectiveCRudesheim',
-	#superclass : 'ErrorObjectiveCRudesheim',
+	#superclass : 'AbstractErrorObjectiveCRudesheim',
 	#instVars : [
 		'argumentIndex',
 		'expected',

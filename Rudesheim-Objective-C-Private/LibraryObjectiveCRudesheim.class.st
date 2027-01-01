@@ -49,7 +49,7 @@ LibraryObjectiveCRudesheim >> lookupClass: aNameString [
 		ffiCall:	#( void #* objc_lookUpClass #(char #* aNameString) ).
 ]
 
-{ #category : 'accessing' }
+{ #category : 'accessing - platform' }
 LibraryObjectiveCRudesheim >> macLibraryName [
 	^ 'libobjc.dylib'.
 ]

@@ -1,6 +1,6 @@
 Class {
 	#name : 'UnsupportedTypeErrorObjectiveCRudesheim',
-	#superclass : 'ErrorObjectiveCRudesheim',
+	#superclass : 'AbstractErrorObjectiveCRudesheim',
 	#instVars : [
 		'encoding'
 	],

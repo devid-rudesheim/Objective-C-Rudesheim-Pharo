@@ -3,7 +3,7 @@ Signalled when the FFI primitive refuses the arguments of a send (wrong kind, ou
 "
 Class {
 	#name : 'ArgumentsRejectedErrorObjectiveCRudesheim',
-	#superclass : 'ErrorObjectiveCRudesheim',
+	#superclass : 'AbstractErrorObjectiveCRudesheim',
 	#instVars : [
 		'arguments',
 		'typeNames'

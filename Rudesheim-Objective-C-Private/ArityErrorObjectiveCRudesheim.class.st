@@ -1,6 +1,6 @@
 Class {
 	#name : 'ArityErrorObjectiveCRudesheim',
-	#superclass : 'ErrorObjectiveCRudesheim',
+	#superclass : 'AbstractErrorObjectiveCRudesheim',
 	#instVars : [
 		'expected',
 		'actual'

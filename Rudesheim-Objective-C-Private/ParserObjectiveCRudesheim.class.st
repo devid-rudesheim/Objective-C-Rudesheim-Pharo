@@ -120,7 +120,7 @@ ParserObjectiveCRudesheim >> skipObjectSuffix [
 		[
 			^
 			(
-				Rudesheim ObjectiveC UnsupportedTypeError
+				Rudesheim ObjectiveC Error UnsupportedType
 					encoding:	$?
 			) signal.
 		].
