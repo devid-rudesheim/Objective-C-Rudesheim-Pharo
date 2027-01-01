@@ -72,7 +72,7 @@ SignatureObjectiveCRudesheim >> checkArity: anArgumentsArray [
 
 	^
 	(
-		Rudesheim ObjectiveC ArityError
+		Rudesheim ObjectiveC Error Arity
 			selector:	self selector
 			expected:	self arity
 			actual:	anArgumentsArray size
@@ -123,7 +123,7 @@ index: anIndexInteger [
 		aTypeTypeObjectiveCRudesheim
 			marshallToPrimitive:	aValueObject.
 	]
-		on:	Rudesheim ObjectiveC MarshalError
+		on:	Rudesheim ObjectiveC Error Marshal
 		do:
 		[ :error |
 			error
@@ -240,7 +240,7 @@ arguments: anArgumentsArray [
 			do:
 			[ :error |
 				(
-					Rudesheim ObjectiveC ArgumentsRejectedError
+					Rudesheim ObjectiveC Error ArgumentsRejected
 						selector:	self selector
 						arguments:	anArgumentsArray
 						typeNames:
@@ -271,7 +271,7 @@ arguments: anArgumentsArray [
 		self returnType
 			marshallFromPrimitive:	raw.
 	]
-		on:	Rudesheim ObjectiveC NilReturnError
+		on:	Rudesheim ObjectiveC Error NilReturn
 		do:
 		[ :error |
 			error

@@ -1,6 +1,6 @@
 Class {
 	#name : 'UnknownClassErrorObjectiveCRudesheim',
-	#superclass : 'ErrorObjectiveCRudesheim',
+	#superclass : 'AbstractErrorObjectiveCRudesheim',
 	#instVars : [
 		'className'
 	],
@@ -16,7 +16,7 @@ UnknownClassErrorObjectiveCRudesheim class >> className: aClassNameString [
 		yourself.
 ]
 
-{ #category : 'accessing' }
+{ #category : 'introspection' }
 UnknownClassErrorObjectiveCRudesheim >> className [
 	^ className.
 ]

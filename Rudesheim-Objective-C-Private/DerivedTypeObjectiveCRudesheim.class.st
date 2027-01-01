@@ -47,7 +47,7 @@ DerivedTypeObjectiveCRudesheim class >> assertNotNull: anAddressExternalAddress 
 	anAddressExternalAddress isNull
 		ifTrue:
 		[
-			^ Rudesheim ObjectiveC NilReturnError new signal.
+			^ Rudesheim ObjectiveC Error NilReturn signal.
 		].
 
 	^ anAddressExternalAddress.
@@ -93,7 +93,7 @@ DerivedTypeObjectiveCRudesheim class >> marshallToPrimitive: aValueObject [
 DerivedTypeObjectiveCRudesheim class >> signalMarshalErrorFor: aValueObject [
 	^
 	(
-		Rudesheim ObjectiveC MarshalError
+		Rudesheim ObjectiveC Error Marshal
 			expected:	self typeName
 			badValue:	aValueObject
 	) signal.
@@ -118,13 +118,13 @@ DerivedTypeObjectiveCRudesheim >> basicType [
 	^ self class basicType.
 ]
 
-{ #category : 'releasing' }
+{ #category : 'freeing' }
 DerivedTypeObjectiveCRudesheim >> freeValueIfNeeded: aRawObject [
 	^ self class
 		freeValueIfNeeded:	aRawObject.
 ]
 
-{ #category : 'unmarshalling' }
+{ #category : 'marshalling' }
 DerivedTypeObjectiveCRudesheim >> marshallFromPrimitive: aRawObject [
 	^ self class
 		marshallFromPrimitive:	aRawObject.

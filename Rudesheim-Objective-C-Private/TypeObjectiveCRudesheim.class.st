@@ -129,7 +129,7 @@ TypeObjectiveCRudesheim class >> typeForEncoding: anEncodingCharacter [
 
 	^
 	(
-		Rudesheim ObjectiveC UnsupportedTypeError
+		Rudesheim ObjectiveC Error UnsupportedType
 			encoding:	anEncodingCharacter
 	) signal.
 ]

@@ -1,8 +1,9 @@
 Class {
 	#name : 'ParserObjectiveCRudesheimTest',
 	#superclass : 'TestCase',
-	#category : 'Rudesheim-Objective-C-Private-Tests',
-	#package : 'Rudesheim-Objective-C-Private-Tests'
+	#category : 'Rudesheim-Objective-C-Private-Tests-Parser',
+	#package : 'Rudesheim-Objective-C-Private-Tests',
+	#tag : 'Parser'
 }
 
 { #category : 'tests' }
@@ -19,7 +20,7 @@ ParserObjectiveCRudesheimTest >> testBlockIsUnsupported [
 			bridge Parser
 				parse:	'v24@0:8@?16'.
 		]
-		raise:	bridge UnsupportedTypeError.
+		raise:	bridge Error UnsupportedType.
 ]
 
 { #category : 'tests' }
@@ -98,7 +99,7 @@ ParserObjectiveCRudesheimTest >> testStructIsUnsupported [
 			bridge Parser
 				parse:	'{CGRect={CGPoint=dd}{CGSize=dd}}16@0:8'.
 		]
-		raise:	bridge UnsupportedTypeError.
+		raise:	bridge Error UnsupportedType.
 ]
 
 { #category : 'tests' }

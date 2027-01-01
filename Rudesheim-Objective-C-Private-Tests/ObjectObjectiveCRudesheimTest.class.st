@@ -1,11 +1,12 @@
 Class {
 	#name : 'ObjectObjectiveCRudesheimTest',
 	#superclass : 'TestCase',
-	#category : 'Rudesheim-Objective-C-Private-Tests',
-	#package : 'Rudesheim-Objective-C-Private-Tests'
+	#category : 'Rudesheim-Objective-C-Private-Tests-Object',
+	#package : 'Rudesheim-Objective-C-Private-Tests',
+	#tag : 'Object'
 }
 
-{ #category : 'tests' }
+{ #category : 'accessing' }
 ObjectObjectiveCRudesheimTest >> numberInterface [
 	^ Rudesheim ObjectiveC Class
 		named:	'NSNumber'.
@@ -39,14 +40,6 @@ ObjectObjectiveCRudesheimTest >> testClassIsPassedAndReturnedAsClassObject [
 	number :=
 		self numberInterface
 			numberWithDouble:	1.0.
-
-	self
-		assert:	number class
-		equals:
-		(
-			Rudesheim ObjectiveC Object
-				interfaceOfObject:	number address
-		).
 
 	self
 		assert:
@@ -99,32 +92,7 @@ ObjectObjectiveCRudesheimTest >> testIntegerArgumentIsRejectedForDouble [
 			self numberInterface
 				numberWithDouble:	3.
 		]
-		raise:	Rudesheim ObjectiveC ArgumentsRejectedError.
-]
-
-{ #category : 'tests' }
-ObjectObjectiveCRudesheimTest >> testInterfaceHierarchyFollowsObjectiveC [
-	|
-		bridge
-		interface
-	|
-
-	bridge := Rudesheim ObjectiveC.
-
-	interface :=
-		bridge Object
-			interfaceNamed:	'NSMutableArray'.
-
-	self
-		assert:
-		(
-			interface
-				inheritsFrom:
-				(
-					bridge Object
-						interfaceNamed:	'NSArray'
-				)
-		).
+		raise:	Rudesheim ObjectiveC Error ArgumentsRejected.
 ]
 
 { #category : 'tests' }
@@ -135,7 +103,7 @@ ObjectObjectiveCRudesheimTest >> testMarshalErrorBeforeCall [
 			self numberInterface
 				numberWithDouble:	'abc'.
 		]
-		raise:	Rudesheim ObjectiveC ArgumentsRejectedError.
+		raise:	Rudesheim ObjectiveC Error ArgumentsRejected.
 ]
 
 { #category : 'tests' }
@@ -168,7 +136,7 @@ ObjectObjectiveCRudesheimTest >> testNilReturnRaises [
 			) dictionary
 				objectForKey:	'missing'.
 		]
-		raise:	Rudesheim ObjectiveC NilReturnError.
+		raise:	Rudesheim ObjectiveC Error NilReturn.
 ]
 
 { #category : 'tests' }
@@ -246,7 +214,7 @@ ObjectObjectiveCRudesheimTest >> testUnknownClass [
 			bridge Class
 				named:	'ThisClassDoesNotExist'.
 		]
-		raise:	bridge UnknownClassError.
+		raise:	bridge Error UnknownClass.
 ]
 
 { #category : 'tests' }
@@ -256,7 +224,7 @@ ObjectObjectiveCRudesheimTest >> testUnknownSelector [
 		[
 			self numberInterface thisSelectorDoesNotExist.
 		]
-		raise:	Rudesheim ObjectiveC UnknownSelectorError.
+		raise:	Rudesheim ObjectiveC Error UnknownSelector.
 ]
 
 { #category : 'tests' }

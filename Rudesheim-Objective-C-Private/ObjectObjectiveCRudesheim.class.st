@@ -67,7 +67,7 @@ ObjectObjectiveCRudesheim class >> fromAddress: anAddressExternalAddress [
 	anAddressExternalAddress isNull
 		ifTrue:
 		[
-			^ Rudesheim ObjectiveC NilReturnError new signal.
+			^ Rudesheim ObjectiveC Error NilReturn signal.
 		].
 
 	^
@@ -274,7 +274,7 @@ ObjectObjectiveCRudesheim class >> newInterfaceNamed: anObjectiveCClassNameStrin
 		[
 			^
 			(
-				bridge UnknownClassError
+				bridge Error UnknownClass
 					className:	anObjectiveCClassNameString
 			) signal.
 		].
@@ -359,7 +359,7 @@ method: aMethodAddress [
 		[
 			^
 			(
-				bridge UnknownSelectorError
+				bridge Error UnknownSelector
 					selector:	aSelectorSymbol
 					className:	self objectiveCClassName
 			) signal.
@@ -394,7 +394,7 @@ ObjectObjectiveCRudesheim >> address: anAddressExternalAddress [
 	address := anAddressExternalAddress.
 ]
 
-{ #category : 'sending' }
+{ #category : 'reflective operations' }
 ObjectObjectiveCRudesheim >> doesNotUnderstand: aMessageMessage [
 	self class
 		installInstanceMethodFor:
