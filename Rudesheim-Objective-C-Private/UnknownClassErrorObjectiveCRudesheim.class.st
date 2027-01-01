@@ -16,14 +16,14 @@ UnknownClassErrorObjectiveCRudesheim class >> className: aClassNameString [
 		yourself.
 ]
 
-{ #category : 'introspection' }
+{ #category : 'accessing' }
 UnknownClassErrorObjectiveCRudesheim >> className [
 	^ className.
 ]
 
 { #category : 'accessing' }
 UnknownClassErrorObjectiveCRudesheim >> className: aClassNameString [
-	className := aClassNameString.
+	className := aClassNameString assertNotNilRudesheim.
 ]
 
 { #category : 'accessing' }

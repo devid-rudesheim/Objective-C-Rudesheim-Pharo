@@ -4,6 +4,8 @@ Entry point to the Objective-C type objects. Reached as `Rudesheim ObjectiveC Ty
 Class {
 	#name : 'TypeObjectiveCRudesheim',
 	#superclass : 'Object',
+	#traits : 'TShouldntNewRudesheim',
+	#classTraits : 'TShouldntNewRudesheim classTrait',
 	#category : 'Rudesheim-Objective-C-Private-Type',
 	#package : 'Rudesheim-Objective-C-Private',
 	#tag : 'Type'

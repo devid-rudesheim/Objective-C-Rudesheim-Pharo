@@ -1,9 +1,9 @@
 Class {
 	#name : 'ParserObjectiveCRudesheimTest',
 	#superclass : 'TestCase',
-	#category : 'Rudesheim-Objective-C-Private-Tests-Parser',
+	#category : 'Rudesheim-Objective-C-Private-Tests-Signature',
 	#package : 'Rudesheim-Objective-C-Private-Tests',
-	#tag : 'Parser'
+	#tag : 'Signature'
 }
 
 { #category : 'tests' }
@@ -39,6 +39,17 @@ ParserObjectiveCRudesheimTest >> testDoubleArgument [
 	self
 		assert:	types last
 		equals:	TFBasicType double.
+]
+
+{ #category : 'tests' }
+ParserObjectiveCRudesheimTest >> testNilStreamIsRejected [
+	self
+		should:
+		[
+			Rudesheim ObjectiveC Parser new
+				stream:	nil.
+		]
+		raise:	Rudesheim ShouldNotNil.
 ]
 
 { #category : 'tests' }

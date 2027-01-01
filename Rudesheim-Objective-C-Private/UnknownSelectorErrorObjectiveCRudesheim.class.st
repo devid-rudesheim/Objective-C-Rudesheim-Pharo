@@ -18,14 +18,14 @@ className: aClassNameString [
 		yourself.
 ]
 
-{ #category : 'introspection' }
+{ #category : 'accessing' }
 UnknownSelectorErrorObjectiveCRudesheim >> className [
 	^ className.
 ]
 
 { #category : 'accessing' }
 UnknownSelectorErrorObjectiveCRudesheim >> className: aClassNameString [
-	className := aClassNameString.
+	className := aClassNameString assertNotNilRudesheim.
 ]
 
 { #category : 'accessing' }

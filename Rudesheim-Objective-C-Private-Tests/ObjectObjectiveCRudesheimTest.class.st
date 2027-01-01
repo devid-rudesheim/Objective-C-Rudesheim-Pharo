@@ -65,6 +65,17 @@ ObjectObjectiveCRudesheimTest >> testDoubleRoundTrip [
 ]
 
 { #category : 'tests' }
+ObjectObjectiveCRudesheimTest >> testGeneratedInterfaceIsClassified [
+	self
+		assert:
+		(
+			Rudesheim ObjectiveC Object
+				interfaceNamed:	'NSNumber'
+		) packageTag name
+		equals:	#Generated.
+]
+
+{ #category : 'tests' }
 ObjectObjectiveCRudesheimTest >> testGeneratedMethodIsInstalled [
 	|
 		number
@@ -107,6 +118,27 @@ ObjectObjectiveCRudesheimTest >> testMarshalErrorBeforeCall [
 ]
 
 { #category : 'tests' }
+ObjectObjectiveCRudesheimTest >> testNewIsNotImplemented [
+	self
+		should:
+		[
+			Rudesheim ObjectiveC Object new.
+		]
+		raise:	ShouldNotImplement.
+]
+
+{ #category : 'tests' }
+ObjectObjectiveCRudesheimTest >> testNilAddressIsRejected [
+	self
+		should:
+		[
+			Rudesheim ObjectiveC Object basicNew
+				address:	nil.
+		]
+		raise:	Rudesheim ShouldNotNil.
+]
+
+{ #category : 'tests' }
 ObjectObjectiveCRudesheimTest >> testNilArgumentIsAccepted [
 	|
 		number
@@ -123,6 +155,17 @@ ObjectObjectiveCRudesheimTest >> testNilArgumentIsAccepted [
 				isEqual:	nil
 		)
 		equals:	false.
+]
+
+{ #category : 'tests' }
+ObjectObjectiveCRudesheimTest >> testNilObjectiveCClassNameIsRejected [
+	self
+		should:
+		[
+			Rudesheim ObjectiveC Object
+				objectiveCClassName:	nil.
+		]
+		raise:	Rudesheim ShouldNotNil.
 ]
 
 { #category : 'tests' }
