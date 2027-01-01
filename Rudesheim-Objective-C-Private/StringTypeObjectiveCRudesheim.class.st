@@ -19,7 +19,7 @@ StringTypeObjectiveCRudesheim class >> encodingCharacters [
 	}.
 ]
 
-{ #category : 'releasing' }
+{ #category : 'freeing' }
 StringTypeObjectiveCRudesheim class >> freeValueIfNeeded: aRawObject [
 	^ TFDerivedType string
 		freeValueIfNeeded:	aRawObject.

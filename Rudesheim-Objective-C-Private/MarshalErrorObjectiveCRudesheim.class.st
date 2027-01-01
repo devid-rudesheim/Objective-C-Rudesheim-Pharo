@@ -27,7 +27,7 @@ MarshalErrorObjectiveCRudesheim >> argumentIndex [
 
 { #category : 'accessing' }
 MarshalErrorObjectiveCRudesheim >> argumentIndex: anArgumentIndexInteger [
-	argumentIndex := anArgumentIndexInteger.
+	argumentIndex := anArgumentIndexInteger assertNotNilRudesheim.
 ]
 
 { #category : 'accessing' }
@@ -47,7 +47,7 @@ MarshalErrorObjectiveCRudesheim >> expected [
 
 { #category : 'accessing' }
 MarshalErrorObjectiveCRudesheim >> expected: anExpectedString [
-	expected := anExpectedString.
+	expected := anExpectedString assertNotNilRudesheim.
 ]
 
 { #category : 'accessing' }

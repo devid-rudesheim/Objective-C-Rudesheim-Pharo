@@ -7,6 +7,126 @@ Class {
 }
 
 { #category : 'tests' }
+ErrorObjectiveCRudesheimTest >> testNewIsNotImplemented [
+	self
+		should:
+		[
+			Rudesheim ObjectiveC Error new.
+		]
+		raise:	ShouldNotImplement.
+]
+
+{ #category : 'tests' }
+ErrorObjectiveCRudesheimTest >> testNilActualIsRejected [
+	self
+		should:
+		[
+			Rudesheim ObjectiveC Error Arity new
+				actual:	nil.
+		]
+		raise:	Rudesheim ShouldNotNil.
+]
+
+{ #category : 'tests' }
+ErrorObjectiveCRudesheimTest >> testNilArgumentIndexIsRejected [
+	self
+		should:
+		[
+			Rudesheim ObjectiveC Error Marshal new
+				argumentIndex:	nil.
+		]
+		raise:	Rudesheim ShouldNotNil.
+]
+
+{ #category : 'tests' }
+ErrorObjectiveCRudesheimTest >> testNilArgumentsIsRejected [
+	self
+		should:
+		[
+			Rudesheim ObjectiveC Error ArgumentsRejected new
+				arguments:	nil.
+		]
+		raise:	Rudesheim ShouldNotNil.
+]
+
+{ #category : 'tests' }
+ErrorObjectiveCRudesheimTest >> testNilEncodingIsRejected [
+	self
+		should:
+		[
+			Rudesheim ObjectiveC Error UnsupportedType new
+				encoding:	nil.
+		]
+		raise:	Rudesheim ShouldNotNil.
+]
+
+{ #category : 'tests' }
+ErrorObjectiveCRudesheimTest >> testNilExpectedCountIsRejected [
+	self
+		should:
+		[
+			Rudesheim ObjectiveC Error Arity new
+				expected:	nil.
+		]
+		raise:	Rudesheim ShouldNotNil.
+]
+
+{ #category : 'tests' }
+ErrorObjectiveCRudesheimTest >> testNilExpectedTypeIsRejected [
+	self
+		should:
+		[
+			Rudesheim ObjectiveC Error Marshal new
+				expected:	nil.
+		]
+		raise:	Rudesheim ShouldNotNil.
+]
+
+{ #category : 'tests' }
+ErrorObjectiveCRudesheimTest >> testNilReceiverClassNameIsRejected [
+	self
+		should:
+		[
+			Rudesheim ObjectiveC Error UnknownSelector new
+				className:	nil.
+		]
+		raise:	Rudesheim ShouldNotNil.
+]
+
+{ #category : 'tests' }
+ErrorObjectiveCRudesheimTest >> testNilSelectorIsRejected [
+	self
+		should:
+		[
+			Rudesheim ObjectiveC Error Abstract new
+				selector:	nil.
+		]
+		raise:	Rudesheim ShouldNotNil.
+]
+
+{ #category : 'tests' }
+ErrorObjectiveCRudesheimTest >> testNilTypeNamesIsRejected [
+	self
+		should:
+		[
+			Rudesheim ObjectiveC Error ArgumentsRejected new
+				typeNames:	nil.
+		]
+		raise:	Rudesheim ShouldNotNil.
+]
+
+{ #category : 'tests' }
+ErrorObjectiveCRudesheimTest >> testNilUnknownClassNameIsRejected [
+	self
+		should:
+		[
+			Rudesheim ObjectiveC Error UnknownClass new
+				className:	nil.
+		]
+		raise:	Rudesheim ShouldNotNil.
+]
+
+{ #category : 'tests' }
 ErrorObjectiveCRudesheimTest >> testSignalAbstract [
 	self
 		should:

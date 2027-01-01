@@ -220,5 +220,5 @@ ParserObjectiveCRudesheim >> stream [
 
 { #category : 'accessing' }
 ParserObjectiveCRudesheim >> stream: aStreamReadStream [
-	stream := aStreamReadStream.
+	stream := aStreamReadStream assertNotNilRudesheim.
 ]

@@ -19,5 +19,5 @@ AbstractErrorObjectiveCRudesheim >> selector [
 
 { #category : 'accessing' }
 AbstractErrorObjectiveCRudesheim >> selector: aSelectorSymbol [
-	selector := aSelectorSymbol.
+	selector := aSelectorSymbol assertNotNilRudesheim.
 ]

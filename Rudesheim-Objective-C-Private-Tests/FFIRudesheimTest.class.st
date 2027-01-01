@@ -7,6 +7,16 @@ Class {
 }
 
 { #category : 'tests' }
+FFIRudesheimTest >> testNewIsNotImplemented [
+	self
+		should:
+		[
+			Rudesheim FFI new.
+		]
+		raise:	ShouldNotImplement.
+]
+
+{ #category : 'tests' }
 FFIRudesheimTest >> testObjectiveCFindsTypes [
 	self
 		assert:

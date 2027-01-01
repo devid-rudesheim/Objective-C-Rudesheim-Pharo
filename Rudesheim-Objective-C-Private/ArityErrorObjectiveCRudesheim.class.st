@@ -28,7 +28,7 @@ ArityErrorObjectiveCRudesheim >> actual [
 
 { #category : 'accessing' }
 ArityErrorObjectiveCRudesheim >> actual: anActualInteger [
-	actual := anActualInteger.
+	actual := anActualInteger assertNotNilRudesheim.
 ]
 
 { #category : 'accessing' }
@@ -38,7 +38,7 @@ ArityErrorObjectiveCRudesheim >> expected [
 
 { #category : 'accessing' }
 ArityErrorObjectiveCRudesheim >> expected: anExpectedInteger [
-	expected := anExpectedInteger.
+	expected := anExpectedInteger assertNotNilRudesheim.
 ]
 
 { #category : 'accessing' }

@@ -1,6 +1,8 @@
 Class {
 	#name : 'ObjectObjectiveCRudesheim',
 	#superclass : 'Object',
+	#traits : 'TShouldntNewRudesheim',
+	#classTraits : 'TShouldntNewRudesheim classTrait',
 	#instVars : [
 		'address'
 	],
@@ -43,26 +45,26 @@ ObjectObjectiveCRudesheim class >> classSignatures [
 	^ classSignatures
 		ifNil:
 		[
-			classSignatures := self defaultClassSignatures.
+			classSignatures := self defaultClassSignatures assertNotNilRudesheim.
 		].
 ]
 
-{ #category : 'accessing' }
+{ #category : 'defaults' }
 ObjectObjectiveCRudesheim class >> defaultClassSignatures [
 	^ Dictionary new.
 ]
 
-{ #category : 'accessing' }
+{ #category : 'defaults' }
 ObjectObjectiveCRudesheim class >> defaultInstanceSignatures [
 	^ Dictionary new.
 ]
 
-{ #category : 'accessing' }
+{ #category : 'defaults' }
 ObjectObjectiveCRudesheim class >> defaultObjectiveCClassName [
 	^ 'NSObject'.
 ]
 
-{ #category : 'interfaces' }
+{ #category : 'instance creation' }
 ObjectObjectiveCRudesheim class >> fromAddress: anAddressExternalAddress [
 	anAddressExternalAddress isNull
 		ifTrue:
@@ -107,7 +109,7 @@ ObjectObjectiveCRudesheim class >> instanceSignatures [
 	^ instanceSignatures
 		ifNil:
 		[
-			instanceSignatures := self defaultInstanceSignatures.
+			instanceSignatures := self defaultInstanceSignatures assertNotNilRudesheim.
 		].
 ]
 
@@ -294,6 +296,7 @@ ObjectObjectiveCRudesheim class >> newInterfaceNamed: anObjectiveCClassNameStrin
 				interfaceNameFor:	anObjectiveCClassNameString
 		)
 	)
+		tag:	'Generated';
 		package:	'Rudesheim-Objective-C-Generated';
 		install.
 
@@ -314,13 +317,13 @@ ObjectObjectiveCRudesheim class >> objectiveCClassName [
 	^ objectiveCClassName
 		ifNil:
 		[
-			objectiveCClassName := self defaultObjectiveCClassName.
+			objectiveCClassName := self defaultObjectiveCClassName assertNotNilRudesheim.
 		].
 ]
 
 { #category : 'accessing' }
 ObjectObjectiveCRudesheim class >> objectiveCClassName: anObjectiveCClassNameString [
-	objectiveCClassName := anObjectiveCClassNameString.
+	objectiveCClassName := anObjectiveCClassNameString assertNotNilRudesheim.
 ]
 
 { #category : 'interfaces' }
@@ -374,7 +377,7 @@ method: aMethodAddress [
 		).
 ]
 
-{ #category : 'interfaces' }
+{ #category : 'instance creation' }
 ObjectObjectiveCRudesheim class >> stringFrom: aStringString [
 	^
 	(
@@ -391,7 +394,7 @@ ObjectObjectiveCRudesheim >> address [
 
 { #category : 'accessing' }
 ObjectObjectiveCRudesheim >> address: anAddressExternalAddress [
-	address := anAddressExternalAddress.
+	address := anAddressExternalAddress assertNotNilRudesheim.
 ]
 
 { #category : 'reflective operations' }
